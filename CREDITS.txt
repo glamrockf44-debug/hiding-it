@@ -1,4 +1,4 @@
-HIDING IT v0.9 beta · early access
+HIDING IT v0.9.1 beta · early access
 By GlamrockFreddyVRC / ShadowBunny Studios
 
 Every third-party asset, with title, author, source and license:
@@ -145,5 +145,13 @@ Every third-party asset, with title, author, source and license:
     License: original
     Used for: no licensed songs
 
+== CODE ==
+- Touch controls (joystick, buttons, icons)
+    Author: ShadowBunny Studios (drawn in code)
+    Source: -
+    License: original
+    Used for: mobile mode v0.9.1
+
 CC0 assets need no attribution, but we credit them anyway. Thank you, asset makers!
 No copyrighted music. No licensed franchise assets.
+Touch controls (v0.9.1): every button and icon is drawn in code (CSS, Unicode text, a hand-written SVG). No third-party art.
