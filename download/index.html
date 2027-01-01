@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DemonBunny Hiding It Download</title>
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root, :root[data-theme="dark"], :root[data-theme="light"] {
+        color-scheme: dark;
+        --x-night: #140a24;
+        --x-night-2: #2a1248;
+        --x-violet: #b44cff;
+        --x-pink: #ff5fd2;
+        --text-primary: #f8efff;
+        --text-secondary: #cdb8ea;
+        --text-primary-on: #1d0a33;
+        --fill-primary: #ff8fe0;
+        --fill-primary-on: #140a24;
+        --fill-tertiary: rgb(70 30 120 / 0.42);
+        --stroke-primary: rgb(180 76 255 / 0.4);
+        --stroke-secondary: rgb(180 76 255 / 0.2);
+        --hover-wash: rgb(255 95 210 / 0.12);
+        --sans: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "Nunito", "Varela Round", "Quicksand", "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+        --x-glow: 0 0 24px rgb(180 76 255 / 0.55), 0 0 48px rgb(255 95 210 / 0.25);
+      }
+      html { background-color: #140a24; }
+      body {
+        background-color: #140a24;
+        background-image: radial-gradient(1200px 700px at 80% -10%, rgb(180 76 255 / 0.22), transparent 60%),
+          linear-gradient(180deg, var(--x-night) 0%, var(--x-night-2) 55%, var(--x-night) 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      .x-sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+      .page { position: relative; z-index: 1; }
+
+      /* hero */
+      .x-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: center;
+        padding: clamp(24px, 4vw, 48px);
+        margin-top: 12px;
+        border-radius: var(--r-xl);
+        background: linear-gradient(160deg, rgb(180 76 255 / 0.18), rgb(255 95 210 / 0.08) 60%, rgb(20 10 36 / 0.3));
+        border: 1.5px solid var(--stroke-primary);
+        box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+      }
+      .x-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: var(--r-pill);
+        background-color: #ff8fe0;
+        background-image: linear-gradient(90deg, #d68cff, #ff8fe0);
+        color: #1d0a33;
+        font: var(--weight-bold) var(--size-small)/1.2 var(--sans);
+        letter-spacing: 0.06em;
+        box-shadow: var(--x-glow);
+      }
+      .x-title {
+        margin: 18px 0 12px;
+        font: 800 clamp(52px, 9vw, 104px)/0.95 var(--sans);
+        letter-spacing: 0.02em;
+        color: #ffd6f5;
+        text-shadow: 0 0 18px rgb(255 95 210 / 0.75), 0 0 42px rgb(180 76 255 / 0.55), 0 4px 0 #9b2a83;
+      }
+      .x-sub { font: var(--weight-medium) var(--size-lede)/1.35 var(--sans); color: var(--text-primary); max-width: 34ch; }
+      .x-sub em { color: var(--x-pink); font-style: normal; }
+      .x-cta { display: flex; flex-wrap: wrap; gap: 28px 16px; margin-top: 40px; align-items: flex-start; }
+      .x-cta__main { display: grid; gap: 10px; }
+      .x-note { font: var(--type-caption); color: var(--text-secondary); padding-left: 8px; }
+      .x-hero__art { margin: 0; }
+      .x-hero__art img {
+        display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+        border-radius: var(--r-l);
+        border: 2px solid rgb(255 95 210 / 0.5);
+        box-shadow: var(--x-glow);
+      }
+
+      /* chunky buttons */
+      .x-btn {
+        position: relative;
+        isolation: isolate;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px;
+        padding: 14px 26px;
+        border-radius: 22px;
+        font: 700 17px/1.2 var(--sans);
+        text-decoration: none;
+        color: var(--text-primary);
+        background: rgb(42 18 72 / 0.8);
+        border: 2px solid var(--x-violet);
+        box-shadow: 0 5px 0 #5b1f8f;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
+      }
+      .x-btn:hover, .x-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 7px 0 #5b1f8f, var(--x-glow); }
+      .x-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #5b1f8f; }
+      .x-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .x-btn--main {
+        color: #2a0838;
+        background-color: #ff8fe0;
+        background-image: linear-gradient(180deg, #ffb3ec, #ff8fe0 55%, #f06fd0);
+        border-color: #ffd1f3;
+        box-shadow: 0 5px 0 #9b2a83, 0 0 20px rgb(255 95 210 / 0.35);
+        font-size: 18px;
+      }
+      .x-btn--main:hover, .x-btn--main:focus-visible { box-shadow: 0 7px 0 #9b2a83, 0 0 28px rgb(255 95 210 / 0.75), 0 0 60px rgb(180 76 255 / 0.45); }
+      .x-btn--main:active { box-shadow: 0 2px 0 #9b2a83; }
+      /* cat ears */
+      .x-btn--main::before, .x-btn--main::after {
+        content: "";
+        position: absolute;
+        top: -16px;
+        width: 30px; height: 30px;
+        z-index: -1;
+        border: 2px solid #ffd1f3;
+        border-radius: 8px 2px 8px 2px;
+        background: radial-gradient(circle at 30% 30%, #ffd6f5 0 28%, #ff9ae6 30%);
+        transform: rotate(45deg) skew(8deg, 8deg);
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-btn--main::before { left: 18px; }
+      .x-btn--main::after { right: 18px; }
+      .x-btn--main:hover::before { transform: rotate(35deg) skew(8deg, 8deg); }
+      .x-btn--main:hover::after { transform: rotate(55deg) skew(8deg, 8deg); }
+      .x-btn svg { flex: none; }
+
+      /* gallery */
+      .x-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .x-shot { margin: 0; }
+      .x-shot img {
+        display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+        border-radius: var(--r-m);
+        border: 1.5px solid var(--stroke-primary);
+        transition: box-shadow var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out);
+      }
+      .x-shot:hover img { box-shadow: var(--x-glow); transform: translateY(-2px); }
+      .x-shot--wide { grid-column: 1 / -1; }
+      .x-shot--wide img { aspect-ratio: 1688 / 780; }
+      .x-shot figcaption { padding: 10px 4px 0; font: var(--type-small); color: var(--text-secondary); }
+      .x-shot figcaption b { color: var(--text-primary); font-weight: var(--weight-bold); }
+
+      /* keys */
+      .x-key {
+        display: inline-block; min-width: 30px; padding: 3px 9px; margin-right: 8px;
+        border-radius: 9px;
+        border: 1.5px solid var(--stroke-primary);
+        border-bottom-width: 3px;
+        background: rgb(20 10 36 / 0.6);
+        font: var(--weight-bold) var(--size-small)/1.3 var(--sans);
+        text-align: center;
+        color: var(--x-pink);
+      }
+
+      /* cover + coming soon */
+      .x-cover { margin: 0; }
+      .x-cover img {
+        display: block; width: 100%; max-width: 420px; height: auto;
+        border-radius: var(--r-l);
+        border: 2px solid rgb(255 95 210 / 0.45);
+        box-shadow: var(--x-glow);
+      }
+      .x-soon { display: grid; gap: 16px; align-content: center; }
+      .x-soon .x-cta { margin-top: 20px; }
+
+      @media (max-width: 899px) {
+        .x-hero { grid-template-columns: 1fr; }
+        .x-hero__art { order: -1; }
+      }
+      @media (max-width: 599px) {
+        .x-gallery { grid-template-columns: 1fr; }
+        .x-cta { flex-direction: column; align-items: stretch; }
+        .x-btn { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-btn, .x-shot img, .x-btn--main::before, .x-btn--main::after { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas class="x-sky" id="sky" aria-hidden="true"></canvas>
+    <div class="page" id="top">
+      <main class="main">
+        <section class="x-hero" aria-labelledby="title">
+          <div>
+            <span class="x-badge">v0.9.1 BETA</span>
+            <h1 class="x-title" id="title">HIDING IT</h1>
+            <p class="x-sub">You're a regular kid… except sometimes you turn into <em>DemonBunny</em>.</p>
+            <div class="x-cta">
+              <div class="x-cta__main">
+                <a class="x-btn x-btn--main" href="https://github.com/glamrockf44-debug/hiding-it/raw/main/downloads/Hiding-It-v0.9.1-Windows-ARM64.zip" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                  Download for Windows (ARM64)
+                </a>
+                <p class="x-note">Free · 19 MB zip · Windows 11 on Snapdragon/ARM</p>
+              </div>
+              <a class="x-btn" href="https://glamrockf44-debug.github.io/hiding-it/" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+                Play in browser (PC, phone, Xbox)
+              </a>
+            </div>
+          </div>
+          <figure class="x-hero__art">
+            <img src="Hiding_It_v09_thumbnail.jpg" alt="DemonBunny mid-transformation under the Hiding It title" width="1280" height="720" />
+          </figure>
+        </section>
+
+        <section class="section" id="install" data-nav="Install">
+          <div class="head">
+            <p class="head__eyebrow">Windows app</p>
+            <h2>Install it in five small hops.</h2>
+            <p class="head__sub">Or skip all this and play in the browser.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Download</p></div>
+              <div><h3>Click Download for Windows</h3><p>The zip is free and about 19 MB.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">Unzip</p></div>
+              <div><h3>Extract the zip</h3><p>Open your Downloads folder, right-click the zip and choose <b>Extract All</b>.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Launch</p></div>
+              <div><h3>Double-click “Hiding It.exe”</h3><p>It's inside the folder you just extracted.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">If Windows asks</p></div>
+              <div><h3>Get past SmartScreen</h3><p>If you see “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. The app is new and not signed yet.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">05</p><p class="step__eyebrow">Needs</p></div>
+              <div><h3>Microsoft Edge WebView2</h3><p>Windows 11 already has it, so there's nothing extra to install.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="game" data-nav="Game">
+          <div class="head">
+            <p class="head__eyebrow">What's in the game</p>
+            <h2>A whole school week of keeping a very fluffy secret.</h2>
+          </div>
+          <div class="cards">
+            <div><h3>Transform</h3><p>Turn into DemonBunny, with glow, ears, tail and sparkles.</p></div>
+            <div><h3>Hide your secret</h3><p>Get through a whole school week without being found out. Duck into lockers when it's close.</p></div>
+            <div><h3>Kai</h3><p>The friend who has the same secret.</p></div>
+            <div><h3>Friday Night School Dance</h3><p>The big night at the end of the week.</p></div>
+            <div><h3>Online Hangout &amp; Co-op Story</h3><p>Join with room codes. Cross-play between PC, phone, Xbox and the Windows app.</p></div>
+            <div><h3>Touch controls</h3><p>Play on phones with on-screen controls.</p></div>
+            <div><h3>Split-screen Boop Tag</h3><p>Two players, one screen, lots of boops.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="shots" data-nav="Screenshots">
+          <div class="head">
+            <p class="head__eyebrow">Screenshots</p>
+            <h2>A peek inside.</h2>
+          </div>
+          <div class="x-gallery">
+            <figure class="x-shot"><img src="05_transform_fx.jpg" alt="DemonBunny transforming in a burst of glow and sparkles" width="1280" height="720" loading="lazy" /><figcaption><b>The transformation</b></figcaption></figure>
+            <figure class="x-shot"><img src="06_hallway.jpg" alt="The school hallway lined with lockers" width="1280" height="720" loading="lazy" /><figcaption><b>School hallway</b></figcaption></figure>
+            <figure class="x-shot"><img src="08_dance.jpg" alt="The Friday Night School Dance" width="1280" height="720" loading="lazy" /><figcaption><b>The dance</b></figcaption></figure>
+            <figure class="x-shot"><img src="12_online_gym.jpg" alt="Players hanging out online in the gym" width="960" height="540" loading="lazy" /><figcaption><b>Online hangout</b> in the gym</figcaption></figure>
+            <figure class="x-shot x-shot--wide"><img src="L06_hallway.jpg" alt="The hallway on a phone, with on-screen touch controls" width="1280" height="591" loading="lazy" /><figcaption><b>Phone controls</b> on touch screens</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section" id="controls" data-nav="Controls">
+          <div class="head">
+            <p class="head__eyebrow">Controls</p>
+            <h2>Keyboard and mouse, controller or touch.</h2>
+            <p class="head__sub">Controller and phone touch are both supported.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Keyboard &amp; mouse</h3>
+              <ul>
+                <li><span class="x-key">WASD</span>Move</li>
+                <li><span class="x-key">Mouse</span>Look</li>
+                <li><span class="x-key">Shift</span>Run</li>
+                <li><span class="x-key">Space</span>Jump</li>
+                <li><span class="x-key">Z</span>Change</li>
+                <li><span class="x-key">E</span>Hide / interact</li>
+                <li><span class="x-key">H</span>Hood</li>
+                <li><span class="x-key">V</span>Camera</li>
+                <li><span class="x-key">Esc</span>Pause</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Online</h3>
+              <ul>
+                <li><span class="x-key">T</span>Chat</li>
+                <li><span class="x-key">1</span>Dance</li>
+                <li><span class="x-key">2</span>Sit</li>
+                <li><span class="x-key">G</span>Boop</li>
+                <li><span class="x-key">P</span>Players</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Play it safe online</h3>
+              <p>Online play has no accounts and chat is filtered.</p>
+              <p class="quote" style="margin-top:12px">Only share room codes with people you know.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="soon" data-nav="Coming soon">
+          <div class="pair">
+            <figure class="x-cover"><img src="Hiding_It_v09_itch_cover.jpg" alt="Hiding It cover art" width="400" height="317" loading="lazy" /></figure>
+            <div class="x-soon">
+              <span><span class="chip chip--solid">Coming soon</span></span>
+              <h2 class="x-sub" style="font-size:var(--size-title)">v1.0 with lots of new chapters is in the works.</h2>
+              <p class="x-note" style="padding:0">Until then, v0.9.1 beta is free to play.</p>
+              <div class="x-cta">
+                <a class="x-btn x-btn--main" href="https://github.com/glamrockf44-debug/hiding-it/raw/main/downloads/Hiding-It-v0.9.1-Windows-ARM64.zip" target="_blank" rel="noopener">Download for Windows (ARM64)</a>
+                <a class="x-btn" href="https://glamrockf44-debug.github.io/hiding-it/" target="_blank" rel="noopener">Play in browser</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <div>
+          <p><strong>Made by GlamrockFreddyVRC · ShadowBunny Studios</strong></p>
+          <p style="margin-top:6px">Art and sounds CC0 from Poly Haven, Kenney, Quaternius and OpenGameArt. Code: three.js and Trystero (MIT).</p>
+          <p style="margin-top:6px"><a class="link" href="https://github.com/glamrockf44-debug/hiding-it" target="_blank" rel="noopener">Source on GitHub</a></p>
+        </div>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var c = document.getElementById("sky"), ctx = c.getContext("2d");
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2), w, h, stars = [];
+        var colors = ["255,95,210", "180,76,255", "255,220,250", "214,170,255"];
+        function size() {
+          w = window.innerWidth; h = window.innerHeight;
+          c.width = w * dpr; c.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var n = Math.round(Math.min(90, (w * h) / 14000));
+          stars = [];
+          for (var i = 0; i < n; i++) stars.push(make(true));
+        }
+        function make(any) {
+          return {
+            x: Math.random() * w, y: any ? Math.random() * h : h + 10,
+            r: 0.8 + Math.random() * 2.2, vy: 0.12 + Math.random() * 0.35,
+            drift: Math.random() * Math.PI * 2, tw: Math.random() * Math.PI * 2,
+            col: colors[(Math.random() * colors.length) | 0], star: Math.random() < 0.25
+          };
+        }
+        function draw(t) {
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < stars.length; i++) {
+            var s = stars[i];
+            if (!still) {
+              s.y -= s.vy; s.x += Math.sin(t / 2400 + s.drift) * 0.15;
+              if (s.y < -10) stars[i] = s = make(false);
+            }
+            var a = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t / 700 + s.tw));
+            ctx.fillStyle = "rgba(" + s.col + "," + a + ")";
+            ctx.shadowColor = "rgba(" + s.col + ",0.9)"; ctx.shadowBlur = 8;
+            if (s.star) {
+              var R = s.r * 2.6;
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y - R); ctx.quadraticCurveTo(s.x, s.y, s.x + R, s.y);
+              ctx.quadraticCurveTo(s.x, s.y, s.x, s.y + R); ctx.quadraticCurveTo(s.x, s.y, s.x - R, s.y);
+              ctx.quadraticCurveTo(s.x, s.y, s.x, s.y - R); ctx.fill();
+            } else {
+              ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+          if (!still) requestAnimationFrame(draw);
+        }
+        size();
+        window.addEventListener("resize", function () { size(); if (still) draw(0); });
+        if (still) draw(0); else requestAnimationFrame(draw);
+      })();
+    </script>
+  </body>
+</html>
