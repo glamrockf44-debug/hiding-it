@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#07080d"><title>Hiding It · DemonBunny (v0.9.1 beta)</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#07080d"><title>Hiding It · DemonBunny (v1.0 beta)</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#07080d;font-family:Inter,system-ui,Arial;color:#fff;user-select:none}canvas{display:block}
 .hud{position:fixed;z-index:5;background:rgba(12,15,25,.78);border:1px solid rgba(255,70,90,.35);border-radius:12px;padding:10px 13px;backdrop-filter:blur(8px)}
@@ -120,6 +120,17 @@ body.pad .hud{zoom:1.3}body.pad #prompt{font-size:22px}body.pad #mini .card{zoom
 #netPanel h3{margin:0 0 6px;letter-spacing:.14em;color:#ff8fa3}#netPanel .pl{padding:5px 0;border-bottom:1px solid #ffffff14}#netPanel button{font-size:12px;padding:4px 8px;margin:2px;letter-spacing:0}
 #mBtns button{padding:clamp(4px,1vh,10px) 26px!important;font-size:clamp(14px,min(1.8vw,3vh),22px)!important}#menu.title h1{font-size:clamp(34px,min(7vw,11vh),88px)!important}
 .cred9{max-height:38vh;overflow:auto;text-align:left;font-size:13px}.cred9 p{font-size:13px!important;margin:4px 0!important}
+#chList{max-height:min(56vh,520px);overflow:auto;width:min(640px,88vw);padding:2px 6px 2px 2px}.chRow{display:flex;gap:6px;align-items:stretch}
+.chB{flex:1;text-align:left!important;font-size:clamp(14px,1.7vw,19px)!important;letter-spacing:.04em!important;padding:8px 14px!important;margin:3px 0!important}.chB b{display:inline-block;min-width:1.6em;color:#ffd24a}.chB small{display:block;font-weight:500;color:#cdb8c6;font-size:.72em;letter-spacing:0;margin-top:2px}
+.chD{color:#7dffb0}.chC{color:#ffd24a;font-size:.8em}.chR{margin:3px 0!important;padding:0 14px!important;font-size:20px!important}
+.mg10{min-width:min(520px,92vw)}.mg10 .mgBig{font-size:26px!important;padding:14px 40px!important;margin-top:6px}.mg10 .big{font-size:40px;font-weight:900;margin:8px 0;color:#ffd24a}
+.mgGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.mgGrid.g3{grid-template-columns:repeat(3,1fr)}
+.mgS{font-size:40px!important;height:88px;color:#1a0a10!important;border:3px solid #0004!important;transition:transform .1s,filter .1s}.mgS small{display:block;font-size:12px;opacity:.7}.mgS.fl{transform:scale(1.12);filter:brightness(1.6) drop-shadow(0 0 14px #fff)}
+.mgO{font-size:18px!important;padding:14px 8px!important}.mgCol{display:flex;flex-direction:column;gap:6px;margin-top:10px}.mgA{font-size:18px!important;padding:12px!important}
+.mgOrd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.mgOrd span{background:#ffd24a;color:#1a0a10;font-weight:900;border-radius:10px;padding:10px 14px;font-size:20px}
+#mgField{position:relative;height:min(38vh,260px);background:linear-gradient(#1b2a4a,#0e1628);border-radius:12px;overflow:hidden;margin:8px 0}
+.mgI{position:absolute;top:0;transform:translate(-50%,-50%);font-style:normal;font-size:34px;font-weight:900;text-shadow:0 0 10px #0008}.mgI.g{color:#ffe36b}.mgI.b{color:#9aa8bb}
+.mgLanes{display:flex;gap:8px}.mgLanes .mgL{flex:1;font-size:28px!important;padding:10px!important;opacity:.55}.mgLanes .mgL.on{opacity:1;background:linear-gradient(135deg,#2f8a4f,#1c3a27)!important;outline:3px solid #7dffb0}
 /* ---------- v0.9.1 mobile / touch ---------- */
 html.mobile,html.mobile body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;height:100%}
 html.mobile body{position:fixed;inset:0;overflow:hidden}
@@ -237,7 +248,7 @@ window.HI_DANCE_ASSETS=!window.HI_LITE||!!(window.HI_NEXT&&window.HI_NEXT.t==='d
 if(window.HI_LITE)document.documentElement.classList.add('lite');
 </script>
 <div id="boot"><div class="bx">
-<h1>HIDING IT</h1><p class="bsub">v0.9.1 beta · early access</p>
+<h1>HIDING IT</h1><p class="bsub">v1.0 beta · early access</p>
 <div id="bootBar"><i id="bootFill"></i></div>
 <p id="bootMsg">Starting the game…</p>
 <div id="bootPick" hidden>
@@ -295,7 +306,7 @@ window.HIBoot=(function(){
 <div id="qte"><div id="qTitle">QUICK!</div><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle id="qRing" cx="60" cy="60" r="52"/></svg><div id="qKey">A</div><div id="qDots"></div></div>
 <div id="menu" class="title">
 <div class="mcol" id="pMain"><h1><span id="mH">HIDING IT</span><span id="badge">EARLY ACCESS · BETA</span></h1><p id="mP">You're a regular kid… except sometimes you turn into <b>DemonBunny</b>. Get through a whole school week without anyone finding out, with a little help from <b>Kai</b>, the one kid who has the exact same secret.</p>
-<div id="mBtns"><button id="play" disabled>Loading…</button><button id="cont" style="display:none"></button><button id="danceBtn" disabled>SCHOOL DANCE ♥ NEW</button><button id="tut" disabled>TUTORIAL</button><button id="mpBtn" disabled>BOOP TAG (SPLIT-SCREEN)</button><button id="netBtn" disabled>ONLINE · BETA</button><button id="setBtn">SETTINGS</button><button id="credBtn">CREDITS</button><button id="quitBtn" style="display:none">QUIT TO TITLE</button></div>
+<div id="mBtns"><button id="play" disabled>Loading…</button><button id="cont" style="display:none"></button><button id="chBtn" disabled>CHAPTERS ★ NEW</button><button id="chPause" style="display:none">CHAPTERS (CO-OP)</button><button id="danceBtn" disabled>SCHOOL DANCE ♥ NEW</button><button id="tut" disabled>TUTORIAL</button><button id="mpBtn" disabled>BOOP TAG (SPLIT-SCREEN)</button><button id="netBtn" disabled>ONLINE · BETA</button><button id="setBtn">SETTINGS</button><button id="credBtn">CREDITS</button><button id="quitBtn" style="display:none">QUIT TO TITLE</button></div>
 <div id="load">Loading DemonBunny…</div><label class="file" id="fileLbl" style="display:none">Models didn't load? Pick the files from the Hiding It folder<input type="file" id="file" multiple hidden></label></div>
 <div class="mcol panel" id="pSet" hidden><h2>SETTINGS</h2>
 <label class="srow"><span>Master volume</span><input type="range" min="0" max="100" step="5" data-k="master"><b></b></label>
@@ -307,7 +318,7 @@ window.HIBoot=(function(){
 <div class="srow"><span>Graphics quality</span><button data-k="quality" data-cycle="1">HIGH</button><b></b></div>
 <label class="srow"><span>Show controls hint</span><input type="checkbox" data-k="hints"><b></b></label>
 <button class="back">BACK</button></div>
-<div class="mcol panel" id="pCred" hidden><h2>CREDITS</h2><div class="cred"><p class="big1">Made by GlamrockFreddyVRC</p><p>Game design, story and voice: <b>GlamrockFreddyVRC</b></p><p>Characters: <b>DemonBunny</b>, <b>Kai</b> and <b>Nala</b></p><p>Multiplayer furry: <b>Ember</b></p><p>Built with <b>three.js</b> + <b>Trystero</b></p><p class="small">v0.9.1 beta · early access</p><h2 style="margin-top:12px">ASSETS (free &amp; properly licensed)</h2><div class="cred9"><p><b>Laminate Floor 02</b> — Dario Barresi, Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/laminate_floor_02</small></p><p><b>Plastered Wall 04</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/plastered_wall_04</small></p><p><b>Interior Tiles</b> — Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/interior_tiles</small></p><p><b>Painted Brick</b> — Amal Kumar · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/painted_brick</small></p><p><b>Blue Metal Plate</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/blue_metal_plate</small></p><p><b>Kitchen Wood</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/kitchen_wood</small></p><p><b>Denim Fabric</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/denim_fabric</small></p><p><b>Quatrefoil Jacquard Fabric</b> — colormass, Rico Cilliers · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/quatrefoil_jacquard_fabric</small></p><p><b>Plank Flooring 02</b> — Dario Barresi, Dimitrios Savva · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/plank_flooring_02</small></p><p><b>Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/furniture-kit</small></p><p><b>Low Poly Camping Assets (backpack)</b> — Saraskau · <i>CC0 1.0</i><br><small>https://opengameart.org/content/low-poly-camping-assets</small></p><p><b>Universal Animation Library (idle, walk, jog, talk, dance, sit)</b> — Quaternius · <i>CC0 1.0</i><br><small>https://quaternius.com/packs/universalanimationlibrary.html</small></p><p><b>Grab3D Auto-Rig Studio clips (wave, jump) + rigs</b> — Grab3D · <i>CC0 (animations)</i><br><small>https://grab3d.com/tools/auto-rig/</small></p><p><b>Impact Sounds (footsteps, bell strikes, bonk)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/impact-sounds</small></p><p><b>Interface Sounds (clicks, confirm, boop, plucks, bong)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/interface-sounds</small></p><p><b>RPG Audio (doors, latch)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/rpg-audio</small></p><p><b>Sci-fi Sounds (force field)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/sci-fi-sounds</small></p><p><b>Music Jingles (hit jingle)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/music-jingles</small></p><p><b>Air whoosh</b> — pyranostudios · <i>CC0 1.0</i><br><small>https://opengameart.org/content/air-whoosh</small></p><p><b>Crowd Shouting/Speaking Ambience</b> — starninjas · <i>CC0 1.0</i><br><small>https://opengameart.org/content/crowd-shoutingspeaking-ambience</small></p><p><b>Particle Pack (star, sparkle, smoke, twirl, glow, dot)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/particle-pack</small></p><p><b>three.js r160</b> — three.js authors · <i>MIT</i><br><small>https://threejs.org</small></p><p><b>Trystero 0.27</b> — Dan Motzenbecker · <i>MIT</i><br><small>https://github.com/dmotz/trystero</small></p><p><b>DemonBunny, Boy, Nala, Kai, Ember models; school dance gym map</b> — GlamrockFreddyVRC (supplied) · <i>owned/supplied by creator</i></p><p><b>Credits + dance music</b> — synthesized in code · <i>original</i></p><p><b>Touch controls (joystick, buttons, icons)</b> — ShadowBunny Studios (drawn in code) · <i>original</i></p></div></div><button class="back">BACK</button></div>
+<div class="mcol panel" id="pCred" hidden><h2>CREDITS</h2><div class="cred"><p class="big1">Made by GlamrockFreddyVRC</p><p>Game design, story and voice: <b>GlamrockFreddyVRC</b></p><p>Characters: <b>DemonBunny</b>, <b>Kai</b> and <b>Nala</b></p><p>Multiplayer furry: <b>Ember</b></p><p>Built with <b>three.js</b> + <b>Trystero</b></p><p class="small">v1.0 beta · early access</p><h2 style="margin-top:12px">ASSETS (free &amp; properly licensed)</h2><div class="cred9"><p><b>Laminate Floor 02</b> — Dario Barresi, Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/laminate_floor_02</small></p><p><b>Plastered Wall 04</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/plastered_wall_04</small></p><p><b>Interior Tiles</b> — Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/interior_tiles</small></p><p><b>Painted Brick</b> — Amal Kumar · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/painted_brick</small></p><p><b>Blue Metal Plate</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/blue_metal_plate</small></p><p><b>Kitchen Wood</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/kitchen_wood</small></p><p><b>Denim Fabric</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/denim_fabric</small></p><p><b>Quatrefoil Jacquard Fabric</b> — colormass, Rico Cilliers · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/quatrefoil_jacquard_fabric</small></p><p><b>Plank Flooring 02</b> — Dario Barresi, Dimitrios Savva · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/plank_flooring_02</small></p><p><b>Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/furniture-kit</small></p><p><b>Low Poly Camping Assets (backpack)</b> — Saraskau · <i>CC0 1.0</i><br><small>https://opengameart.org/content/low-poly-camping-assets</small></p><p><b>Universal Animation Library (idle, walk, jog, talk, dance, sit)</b> — Quaternius · <i>CC0 1.0</i><br><small>https://quaternius.com/packs/universalanimationlibrary.html</small></p><p><b>Grab3D Auto-Rig Studio clips (wave, jump) + rigs</b> — Grab3D · <i>CC0 (animations)</i><br><small>https://grab3d.com/tools/auto-rig/</small></p><p><b>Impact Sounds (footsteps, bell strikes, bonk)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/impact-sounds</small></p><p><b>Interface Sounds (clicks, confirm, boop, plucks, bong)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/interface-sounds</small></p><p><b>RPG Audio (doors, latch)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/rpg-audio</small></p><p><b>Sci-fi Sounds (force field)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/sci-fi-sounds</small></p><p><b>Music Jingles (hit jingle)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/music-jingles</small></p><p><b>Air whoosh</b> — pyranostudios · <i>CC0 1.0</i><br><small>https://opengameart.org/content/air-whoosh</small></p><p><b>Crowd Shouting/Speaking Ambience</b> — starninjas · <i>CC0 1.0</i><br><small>https://opengameart.org/content/crowd-shoutingspeaking-ambience</small></p><p><b>Particle Pack (star, sparkle, smoke, twirl, glow, dot)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/particle-pack</small></p><p><b>three.js r160</b> — three.js authors · <i>MIT</i><br><small>https://threejs.org</small></p><p><b>Trystero 0.27</b> — Dan Motzenbecker · <i>MIT</i><br><small>https://github.com/dmotz/trystero</small></p><p><b>DemonBunny, Boy, Nala, Kai, Ember models; school dance gym map</b> — GlamrockFreddyVRC (supplied) · <i>owned/supplied by creator</i></p><p><b>Credits + dance music</b> — synthesized in code · <i>original</i></p><p><b>Touch controls (joystick, buttons, icons)</b> — ShadowBunny Studios (drawn in code) · <i>original</i></p><p><b>Leafy Grass</b> — Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/leafy_grass</small></p><p><b>Forest Ground 04</b> — Rob Tuytel, Rico Cilliers · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/forest_ground_04</small></p><p><b>Snow 02</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/snow_02</small></p><p><b>Cobblestone Floor 01</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/cobblestone_floor_01</small></p><p><b>Blue Floor Tiles 01</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/blue_floor_tiles_01</small></p><p><b>Marble Tiles</b> — Charlotte Baglioni · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/marble_tiles</small></p><p><b>Wood Floor</b> — Dimitrios Savva · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/wood_floor</small></p><p><b>Velour Velvet</b> — colormass, Rico Cilliers · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/velour_velvet</small></p><p><b>Brick Wall 001</b> — Rob Tuytel, Dimitrios Savva · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/brick_wall_001</small></p><p><b>Coast Sand 01</b> — Rob Tuytel · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/coast_sand_01</small></p><p><b>Concrete Pavers</b> — Amal Kumar · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/concrete_pavers</small></p><p><b>Patterned Plaster Wall</b> — Amal Kumar · <i>CC0 1.0</i><br><small>https://polyhaven.com/a/patterned_plaster_wall</small></p><p><b>Nature Kit (trees, bushes, flowers, rocks, tents, campfire, canoe, fence, lily pads, logs)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/nature-kit</small></p><p><b>Holiday Kit (snowman, snowy trees, presents, lanterns, lights, sled, reindeer)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/holiday-kit</small></p><p><b>Food Kit (ice cream, cocoa, cookies, cake, veggies)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/food-kit</small></p><p><b>Survival Kit (tent, bedroll, chest, signpost, box)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/survival-kit</small></p><p><b>Furniture Kit (sofa, TV, kitchen, bookcases, tables, lamps, teddy)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/furniture-kit</small></p><p><b>Fish Pack (fish + seaweed sprites)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/fish-pack</small></p><p><b>Impact Sounds (grass, snow, concrete, carpet footsteps)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets/impact-sounds</small></p><p><b>RPG Audio (book flip, cloth) + Interface Sounds (confirm, pluck, question) + Music Jingles (pizzicato, steel)</b> — Kenney · <i>CC0 1.0</i><br><small>https://kenney.nl/assets</small></p><p><b>Camera (shutter)</b> — themightyglider · <i>CC0 1.0</i><br><small>https://opengameart.org/content/camera</small></p><p><b>Fire Crackling</b> — AntumDeluge · <i>CC0 1.0</i><br><small>https://opengameart.org/content/fire-crackling</small></p><p><b>Applause in a large hall or church</b> — eXpl0it3r · <i>CC0 1.0</i><br><small>https://opengameart.org/content/applause-in-a-large-hall-or-church</small></p><p><b>Ambient Bird Sounds</b> — isaiah658 · <i>CC0 1.0</i><br><small>https://opengameart.org/content/ambient-bird-sounds</small></p><p><b>Well Done (cheering)</b> — qubodup · <i>CC0 1.0</i><br><small>https://opengameart.org/content/well-done</small></p><p><b>Happy Loop</b> — wipics · <i>CC0 1.0</i><br><small>https://opengameart.org/content/happy-loop</small></p><p><b>Calm Loop (Relaxing)</b> — wipics · <i>CC0 1.0</i><br><small>https://opengameart.org/content/calm-loop</small></p><p><b>Winter Wind</b> — wipics · <i>CC0 1.0</i><br><small>https://opengameart.org/content/winter-wind</small></p><p><b>Hot Springs Town</b> — Kistol · <i>CC0 1.0</i><br><small>https://opengameart.org/content/hot-springs-town</small></p><p><b>Banana Track</b> — skrjablin · <i>CC0 1.0</i><br><small>https://opengameart.org/content/banana-track</small></p><p><b>Calm Track</b> — pmiller · <i>CC0 1.0</i><br><small>https://opengameart.org/content/calm-track</small></p><p><b>Chapter places (park, aquarium, house, auditorium, festival, courtyard, garden, library, camp)</b> — ShadowBunny Studios (built in code from the kits above) · <i>original</i></p></div></div><button class="back">BACK</button></div>
 <div class="mcol panel" id="pNet" hidden><h2>ONLINE · BETA</h2>
 <p class="small">Play with friends over the internet. No accounts. Share the room code only with people you know. Chat is filtered. Be kind! ♥</p>
 <label class="srow"><span>Your name</span><input id="netName" maxlength="16" type="text" style="font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #ff536877;background:#0c0e18;color:#fff;width:200px"></label>
@@ -316,6 +327,7 @@ window.HIBoot=(function(){
 <button id="netJoinBtn">JOIN ROOM</button>
 <details class="small" style="margin:6px 0"><summary>Owner key</summary><input id="netOwnerIn" type="password" autocomplete="off" placeholder="passphrase" style="font:inherit;padding:5px 8px;border-radius:8px;background:#0c0e18;color:#fff;border:1px solid #555"> <button id="netOwnerBtn" style="padding:6px 12px;font-size:14px">UNLOCK</button></details>
 <p id="netMsg" class="small"></p><button class="back">BACK</button></div>
+<div class="mcol panel" id="pCh" hidden><h2>CHAPTERS</h2><p class="small">Finish a chapter to unlock the next one. Checkpoints save automatically.</p><div id="chList"></div><button class="back">BACK</button></div>
 <div class="mcol panel" id="pMP" hidden><h2>MULTIPLAYER · BOOP TAG</h2><p>Two players, one screen. Player 1 is <b style="color:#ff8fc0">DemonBunny</b>, Player 2 is the new furry <b style="color:#ffb066">Ember</b>! Whoever is <b>IT</b> has to <b>boop</b> the other player to pass it on (+3). Grab the gold <b>★ stars</b> (+1). Poof (change) right next to someone to make them dizzy. Most points after <b>3 minutes</b> wins!</p>
 <div class="mpc"><div><b style="color:#ff8fc0">P1 · DemonBunny</b> (left screen)<br><span id="mpC1"></span></div><div><b style="color:#ffb066">P2 · Ember</b> (right screen)<br><span id="mpC2"></span></div></div>
 <p id="mpPads" class="small"></p><button id="mpStart">START</button><button class="back">BACK</button></div>
@@ -323,14 +335,14 @@ window.HIBoot=(function(){
 </div>
 <div id="dance"><div id="dHead"><span id="dScore">SCORE <b>0</b></span><span>NALA <span style="color:#ff8fc0">♥</span><span id="dLoveW"><i id="dLove" style="display:block"></i></span></span></div><div id="dTrack"><div id="dTarget"></div><div id="dNotes"></div></div></div><div id="dJudge"></div>
 <div id="gf">Nala is now your girlfriend ♥<small>hand in paw, best night ever</small></div>
-<div id="roll"><div id="rollIn"><h1>HIDING IT</h1><p>v0.9.1 beta · early access</p><p class="az">Made by GlamrockFreddyVRC</p>
+<div id="roll"><div id="rollIn"><h1>HIDING IT</h1><p>v1.0 beta · early access</p><p class="az">Made by GlamrockFreddyVRC</p>
 <h2>GAME DESIGN · STORY · VOICE</h2><p>GlamrockFreddyVRC</p>
 <h2>CHARACTERS</h2><p>DemonBunny</p><p>Kai</p><p>Nala</p><p>Ember</p><p>Mom</p><p>The big kid (who said sorry)</p>
-<h2>NEW IN v0.9</h2><p>Real textures, props, sounds &amp; animations</p><p>Online Hangout + Co-op Story (BETA)</p><p>Phone &amp; tablet touch controls (v0.9.1)</p>
+<h2>NEW IN v1.0</h2><p>11 story chapters + chapter select</p><p>Park · Aquarium · Sleepover · Talent Show · Snow Day</p><p>Say Cheese! · Kai&#39;s Story · The Library Mystery · Summer Camp · Be Yourself</p><h2>v0.9</h2><p>Real textures, props, sounds &amp; animations</p><p>Online Hangout + Co-op Story (BETA)</p><p>Phone &amp; tablet touch controls</p>
 <h2>MUSIC</h2><p>Synthesized in code by the game (no licensed songs)</p>
-<h2>ASSETS</h2><p>Laminate Floor 02<br><small>Dario Barresi, Charlotte Baglioni · CC0 1.0</small></p><p>Plastered Wall 04<br><small>Rob Tuytel · CC0 1.0</small></p><p>Interior Tiles<br><small>Charlotte Baglioni · CC0 1.0</small></p><p>Painted Brick<br><small>Amal Kumar · CC0 1.0</small></p><p>Blue Metal Plate<br><small>Rob Tuytel · CC0 1.0</small></p><p>Kitchen Wood<br><small>Rob Tuytel · CC0 1.0</small></p><p>Denim Fabric<br><small>Rob Tuytel · CC0 1.0</small></p><p>Quatrefoil Jacquard Fabric<br><small>colormass, Rico Cilliers · CC0 1.0</small></p><p>Plank Flooring 02<br><small>Dario Barresi, Dimitrios Savva · CC0 1.0</small></p><p>Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)<br><small>Kenney · CC0 1.0</small></p><p>Low Poly Camping Assets (backpack)<br><small>Saraskau · CC0 1.0</small></p><p>Universal Animation Library (idle, walk, jog, talk, dance, sit)<br><small>Quaternius · CC0 1.0</small></p><p>Grab3D Auto-Rig Studio clips (wave, jump) + rigs<br><small>Grab3D · CC0 (animations)</small></p><p>Impact Sounds (footsteps, bell strikes, bonk)<br><small>Kenney · CC0 1.0</small></p><p>Interface Sounds (clicks, confirm, boop, plucks, bong)<br><small>Kenney · CC0 1.0</small></p><p>RPG Audio (doors, latch)<br><small>Kenney · CC0 1.0</small></p><p>Sci-fi Sounds (force field)<br><small>Kenney · CC0 1.0</small></p><p>Music Jingles (hit jingle)<br><small>Kenney · CC0 1.0</small></p><p>Air whoosh<br><small>pyranostudios · CC0 1.0</small></p><p>Crowd Shouting/Speaking Ambience<br><small>starninjas · CC0 1.0</small></p><p>Particle Pack (star, sparkle, smoke, twirl, glow, dot)<br><small>Kenney · CC0 1.0</small></p><p>three.js r160<br><small>three.js authors · MIT</small></p><p>Trystero 0.27<br><small>Dan Motzenbecker · MIT</small></p><p>Credits + dance music<br><small>synthesized in code · original</small></p><p>Touch controls (joystick, buttons, icons)<br><small>ShadowBunny Studios (drawn in code) · original</small></p><h2>BUILT WITH</h2><p>three.js · Trystero</p>
+<h2>ASSETS</h2><p>Laminate Floor 02<br><small>Dario Barresi, Charlotte Baglioni · CC0 1.0</small></p><p>Plastered Wall 04<br><small>Rob Tuytel · CC0 1.0</small></p><p>Interior Tiles<br><small>Charlotte Baglioni · CC0 1.0</small></p><p>Painted Brick<br><small>Amal Kumar · CC0 1.0</small></p><p>Blue Metal Plate<br><small>Rob Tuytel · CC0 1.0</small></p><p>Kitchen Wood<br><small>Rob Tuytel · CC0 1.0</small></p><p>Denim Fabric<br><small>Rob Tuytel · CC0 1.0</small></p><p>Quatrefoil Jacquard Fabric<br><small>colormass, Rico Cilliers · CC0 1.0</small></p><p>Plank Flooring 02<br><small>Dario Barresi, Dimitrios Savva · CC0 1.0</small></p><p>Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)<br><small>Kenney · CC0 1.0</small></p><p>Low Poly Camping Assets (backpack)<br><small>Saraskau · CC0 1.0</small></p><p>Universal Animation Library (idle, walk, jog, talk, dance, sit)<br><small>Quaternius · CC0 1.0</small></p><p>Grab3D Auto-Rig Studio clips (wave, jump) + rigs<br><small>Grab3D · CC0 (animations)</small></p><p>Impact Sounds (footsteps, bell strikes, bonk)<br><small>Kenney · CC0 1.0</small></p><p>Interface Sounds (clicks, confirm, boop, plucks, bong)<br><small>Kenney · CC0 1.0</small></p><p>RPG Audio (doors, latch)<br><small>Kenney · CC0 1.0</small></p><p>Sci-fi Sounds (force field)<br><small>Kenney · CC0 1.0</small></p><p>Music Jingles (hit jingle)<br><small>Kenney · CC0 1.0</small></p><p>Air whoosh<br><small>pyranostudios · CC0 1.0</small></p><p>Crowd Shouting/Speaking Ambience<br><small>starninjas · CC0 1.0</small></p><p>Particle Pack (star, sparkle, smoke, twirl, glow, dot)<br><small>Kenney · CC0 1.0</small></p><p>three.js r160<br><small>three.js authors · MIT</small></p><p>Trystero 0.27<br><small>Dan Motzenbecker · MIT</small></p><p>Credits + dance music<br><small>synthesized in code · original</small></p><p>Touch controls (joystick, buttons, icons)<br><small>ShadowBunny Studios (drawn in code) · original</small></p><p>Leafy Grass<br><small>Charlotte Baglioni · CC0 1.0</small></p><p>Forest Ground 04<br><small>Rob Tuytel, Rico Cilliers · CC0 1.0</small></p><p>Snow 02<br><small>Rob Tuytel · CC0 1.0</small></p><p>Cobblestone Floor 01<br><small>Rob Tuytel · CC0 1.0</small></p><p>Blue Floor Tiles 01<br><small>Rob Tuytel · CC0 1.0</small></p><p>Marble Tiles<br><small>Charlotte Baglioni · CC0 1.0</small></p><p>Wood Floor<br><small>Dimitrios Savva · CC0 1.0</small></p><p>Velour Velvet<br><small>colormass, Rico Cilliers · CC0 1.0</small></p><p>Brick Wall 001<br><small>Rob Tuytel, Dimitrios Savva · CC0 1.0</small></p><p>Coast Sand 01<br><small>Rob Tuytel · CC0 1.0</small></p><p>Concrete Pavers<br><small>Amal Kumar · CC0 1.0</small></p><p>Patterned Plaster Wall<br><small>Amal Kumar · CC0 1.0</small></p><p>Nature Kit (trees, bushes, flowers, rocks, tents, campfire, canoe, fence, lily pads, logs)<br><small>Kenney · CC0 1.0</small></p><p>Holiday Kit (snowman, snowy trees, presents, lanterns, lights, sled, reindeer)<br><small>Kenney · CC0 1.0</small></p><p>Food Kit (ice cream, cocoa, cookies, cake, veggies)<br><small>Kenney · CC0 1.0</small></p><p>Survival Kit (tent, bedroll, chest, signpost, box)<br><small>Kenney · CC0 1.0</small></p><p>Furniture Kit (sofa, TV, kitchen, bookcases, tables, lamps, teddy)<br><small>Kenney · CC0 1.0</small></p><p>Fish Pack (fish + seaweed sprites)<br><small>Kenney · CC0 1.0</small></p><p>Impact Sounds (grass, snow, concrete, carpet footsteps)<br><small>Kenney · CC0 1.0</small></p><p>RPG Audio (book flip, cloth) + Interface Sounds (confirm, pluck, question) + Music Jingles (pizzicato, steel)<br><small>Kenney · CC0 1.0</small></p><p>Camera (shutter)<br><small>themightyglider · CC0 1.0</small></p><p>Fire Crackling<br><small>AntumDeluge · CC0 1.0</small></p><p>Applause in a large hall or church<br><small>eXpl0it3r · CC0 1.0</small></p><p>Ambient Bird Sounds<br><small>isaiah658 · CC0 1.0</small></p><p>Well Done (cheering)<br><small>qubodup · CC0 1.0</small></p><p>Happy Loop<br><small>wipics · CC0 1.0</small></p><p>Calm Loop (Relaxing)<br><small>wipics · CC0 1.0</small></p><p>Winter Wind<br><small>wipics · CC0 1.0</small></p><p>Hot Springs Town<br><small>Kistol · CC0 1.0</small></p><p>Banana Track<br><small>skrjablin · CC0 1.0</small></p><p>Calm Track<br><small>pmiller · CC0 1.0</small></p><h2>BUILT WITH</h2><p>three.js · Trystero</p>
 <h2>&nbsp;</h2><p class="az" style="font-size:clamp(26px,3.6vw,44px)">Thanks for playing! ♥</p><p>Be yourself. Ears and all.</p></div><div id="rollSkip"><span class="kb">Enter</span><span class="gp"><i class="gb a">A</i></span> · skip</div></div>
-<div id="ver">v0.9.1 beta · early access<span id="liteTag"></span></div>
+<div id="ver">v1.0 beta · early access<span id="liteTag"></span></div>
 <script>if(window.HI_LITE)document.getElementById("liteTag").textContent=window.HI_MOBILE?" · mobile":" · lite mode";</script>
 <div id="netHud"><div id="netTop">ROOM <b id="netCode"></b> · <span id="netCount">1</span> online · <span class="beta">BETA</span></div><div id="netChat"></div><input id="netIn" maxlength="90" placeholder="Say something nice… (Enter)" autocomplete="off"></div>
 <div id="netPanel"><h3>PLAYERS</h3><div id="netPl"></div><p class="small">P closes · moderators can kick, mute, freeze and teleport</p></div>
@@ -4442,7 +4454,7 @@ function arriveHome(){phase='homeEve';setSky('eve');P.hidden=null;P.pos.set(0,0,
  if(day>=5)later(1.3,()=>{over=true;document.exitPointerLock();startCutscene()});else later(1.5,daySummary)}
 function daySummary(){over=true;const avg=Math.round(stats.classes/classesToday*100);const stars=1+(avg>=70?1:0)+(stats.maxSus<50?1:0);openMini(`<div class="card"><h2>${DAYS[day-1]} DONE</h2><p class="big">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p><p>Class score: <b>${avg}%</b> · Changes: <b>${stats.tf}</b> · Highest suspicion: <b>${Math.round(stats.maxSus)}%</b>${day===2?' · Bully: <b>'+(stats.qte?'dodged!':'locker\'d')+'</b>':''}</p><p><i>${nightTxt()}</i></p><button id="nextDay">${DAYS[day]} →</button></div>`);
  $('nextDay').onclick=()=>{$('mini').style.display='none';uiOpen=false;paused=false;startDay(day+1);lockPtr()}}
-function caught(title,txt){if(HI9.guest&&HI9.guest())return;over=true;document.exitPointerLock();showMenu(title,txt,'RETRY DAY',()=>begin(()=>startDay(day)),false)}
+function caught(title,txt){if(phase==='chapter'&&window.HI10){HI10.caught(title,txt);return}if(HI9.guest&&HI9.guest())return;over=true;document.exitPointerLock();showMenu(title,txt,'RETRY DAY',()=>begin(()=>startDay(day)),false)}
 // ---------- BULLY QTE ----------
 const QK=['KeyA','KeyD','KeyW','KeyS','Space'],QN={KeyA:'A',KeyD:'D',KeyW:'W',KeyS:'S',Space:'SPACE'},QZ=-12,QT=1.3,QP={KeyA:'◀',KeyD:'▶',KeyW:'▲',KeyS:'▼',Space:'A'};
 let qte=null;
@@ -4533,7 +4545,7 @@ function updatePickups(t){for(let i=pickups.length-1;i>=0;i--){const p=pickups[i
 function setSky(m){const c=m==='dance'?0x120820:m==='eve'?0x1a1430:m==='tut'?0x120a1c:0x07080d;const dn=m==='dance';scene.fog.near=dn?30:18;scene.fog.far=dn?110:60;hemi.intensity=dn?.6:1.8;hemi.color.setHex(dn?0xc8a8ff:0xb8c8ff);sun.intensity=dn?.45:2.2;if(!dn&&typeof partyOn==='function'&&gym.root.visible)partyOn(false);scene.background.setHex(c);scene.fog.color.setHex(c);roomLight.color.setHex(m==='eve'?0xffb070:0xffd9a8)}
 function setNPCs(n){npcs.forEach((p,i)=>{p.on=i<4+n+(n===5?1:0);p.g.visible=p.on;p.speed=(.8+Math.random()*.6)*(1+.12*(n-1));p.range=9+n})}
 let menuAct=null,menuMode='title',menuPanel='pMain';
-const TAG="You're a regular kid… except sometimes you turn into <b>DemonBunny</b>. Get through a whole school week without anyone finding out, with a little help from <b>Kai</b>, the one kid who has the exact same secret.";
+const TAG="You're a regular kid… except sometimes you turn into <b>DemonBunny</b>. Get through a whole school week without anyone finding out, with a little help from <b>Kai</b>, the one kid who has the exact same secret. <b>NEW in v1.0: 11 story chapters!</b>";
 function blurUI(){try{const a=document.activeElement;if(a&&a!==document.body&&a.closest&&a.closest('#menu,#mini'))a.blur()}catch(e){}}
 function hudVis(v){['meters','obj','help','dayHud'].forEach(i=>$(i).style.visibility=v?'':'hidden')}
 function showMenu(h,p,btn,act,extra){const m=$('menu');m.style.display='flex';$('mH').textContent=h;$('badge').style.display=h==='HIDING IT'?'':'none';$('mP').innerHTML=p==null?(h==='HIDING IT'?TAG:''):p;$('mP').style.display=$('mP').innerHTML?'':'none';
@@ -4548,7 +4560,7 @@ $('danceBtn').onclick=()=>begin(startDance);
 $('tut').onclick=()=>begin(startTutorial);
 $('mpBtn').onclick=()=>showPanel('pMP');$('setBtn').onclick=()=>showPanel('pSet');$('credBtn').onclick=()=>showPanel('pCred');$('quitBtn').onclick=()=>quitToTitle();$('mpStart').onclick=()=>{$('ver').style.display='none';startMP()};
 document.querySelectorAll('#menu .back').forEach(b=>b.onclick=()=>showPanel('pMain'));
-function menuReady(){$('load').textContent='';$('play').disabled=false;$('tut').disabled=false;$('mpBtn').disabled=false;$('netBtn').disabled=false;$('danceBtn').disabled=false;if(showContinue())return;showMenu('HIDING IT',null,'PLAY',()=>begin(()=>startDay(1)),true)}
+function menuReady(){$('load').textContent='';$('play').disabled=false;$('tut').disabled=false;$('mpBtn').disabled=false;$('netBtn').disabled=false;$('chBtn').disabled=false;$('danceBtn').disabled=false;if(showContinue())return;showMenu('HIDING IT',null,'PLAY',()=>begin(()=>startDay(1)),true)}
 let miniLock=false;
 function openMini(html){uiOpen=true;miniLock=document.pointerLockElement===renderer.domElement;document.exitPointerLock();$('mini').innerHTML=html;$('mini').style.display='flex'}
 function closeMini(){blurUI();$('mini').style.display='none';uiOpen=false;miniPadA=null;if(miniLock&&!PAD.using){paused=true;$('clickMsg').style.display='block'}}
@@ -4639,7 +4651,7 @@ else if(thirdP){const bk=3.4;camera.position.set(P.pos.x-fwd.x*bk,P.pos.y+2.3-P.
 else{camera.position.copy(P.pos).addScaledVector(fwd,.12);camera.position.y=P.pos.y+1.78+bob;camera.rotation.set(P.pitch,P.yaw,0,'YXZ')}
 if(camMode==='orbit'&&kai.root.visible&&camera.position.distanceTo(_kc.copy(kai.root.position).setY(1.2))<1.4)kai.root.visible=false;
 if(shake>0&&!cine){camera.position.x+=(Math.random()-.5)*shake*.3;camera.position.y+=(Math.random()-.5)*shake*.3}}
-function orbitCam(c,s){const th=s.a0+s.t*1.5,r=2.9,sn=Math.sin(th);let rx=r;if(c.z<-6.2&&phase!=='tutorial')rx=Math.min(r,Math.max(.8,sn>0?2-c.x:c.x+2));let x=c.x+sn*rx,z=c.z+Math.cos(th)*r;
+function orbitCam(c,s){if(phase==='chapter'){const th=s.a0+s.t*1.5;camera.position.set(c.x+Math.sin(th)*2.9,c.y+1.65,c.z+Math.cos(th)*2.9);camera.lookAt(c.x,c.y+1.15,c.z);return}const th=s.a0+s.t*1.5,r=2.9,sn=Math.sin(th);let rx=r;if(c.z<-6.2&&phase!=='tutorial')rx=Math.min(r,Math.max(.8,sn>0?2-c.x:c.x+2));let x=c.x+sn*rx,z=c.z+Math.cos(th)*r;
  if(phase==='tutorial'){x=Math.max(TX-7.5,Math.min(TX+7.5,x));z=Math.max(-19.5,Math.min(1.5,z))}else if(c.z<-6.2){x=Math.max(-2,Math.min(2,x));z=Math.max(-61.5,Math.min(-6.8,z))}else{x=Math.max(-5.4,Math.min(5.4,x));z=Math.max(-5.6,Math.min(5.6,z))}
  camera.position.set(x,c.y+1.65,z);camera.lookAt(c.x,c.y+1.15,c.z)}
 function updatePlayerBody(){const u=human.userData;if(!PL.tf){for(const o of PL.hums())o.visible=PL.form===0;for(const o of PL.furs())o.visible=PL.form===1}
@@ -4656,7 +4668,7 @@ function render(){$('cross').style.visibility=titleOn||MP.on?'hidden':'';
  $('obj').innerHTML=objText();
  mirror.visible=!!cine||inHome();showHead=camMode!=='fp'&&camMode!=='locker';setHead(showHead);renderer.render(scene,camera)}
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);if(window.__freeze){render();return}gameT+=dt;pollPads(dt);if(MP.on)updateMP(dt);else update(dt,gameT);updateRoll(dt);titleUpdate(dt);render()}
-function objText(){if(phase==='hangout')return HI9.objText();if(phase==='dance')return danceObj();if(phase==='tutorial')return tut&&TSTEPS[tut.i]?`<b>TUTORIAL ${tut.i+1}/${TSTEPS.length}</b><br>`+TSTEPS[tut.i].t:'Nice work!';
+function objText(){if(phase==='chapter')return HI10.objText();if(phase==='hangout')return HI9.objText();if(phase==='dance')return danceObj();if(phase==='tutorial')return tut&&TSTEPS[tut.i]?`<b>TUTORIAL ${tut.i+1}/${TSTEPS.length}</b><br>`+TSTEPS[tut.i].t:'Nice work!';
  if(phase==='home')return stuck?"You're stuck as DemonBunny. Head to school anyway (door on the north wall).":(!lookedMirror?'Look in the mirror. Then head to school (door on the north wall).':'Head to school (door on the north wall).')+'<br><small>'+K('Z',GB('Y'))+' changes you anytime.</small>';
  if(phase==='homeEve'||phase==='walkHome')return 'Home at last.';
  if(phase!=='school')return '';
@@ -5172,7 +5184,7 @@ function gfxShow(html,btn){const m=$('gfxMsg');$('gfxBx').innerHTML=html+(btn?'<
 function doReload(){HI_RELOADING=true;try{const lost=renderer.getContext().isContextLost();renderer.dispose();if(!lost)renderer.forceContextLoss()}catch(e){}location.reload()}
 function reloadInto(t,txt){saveNext(t);HI_RELOADING=true;paused=true;stopYou();stopVoice();try{if(AC)AC.suspend()}catch(e){}
  if(document.pointerLockElement)document.exitPointerLock();gfxShow('<b>'+txt+'</b>Fresh start for the Xbox browser…');setTimeout(doReload,120)}
-function currentTarget(){if(MP.on||!started||titleOn)return {t:'title'};if(phase==='dance'||D)return {t:'dance',story:!!danceStory};if(phase==='tutorial')return {t:'tut'};return {t:'day',n:Math.min(5,Math.max(1,day||1))}}
+function currentTarget(){if(phase==='chapter')return {t:'title'};if(MP.on||!started||titleOn)return {t:'title'};if(phase==='dance'||D)return {t:'dance',story:!!danceStory};if(phase==='tutorial')return {t:'tut'};return {t:'day',n:Math.min(5,Math.max(1,day||1))}}
 let gfxLostT=null,gfxPadPrev=[],gfxPadTimer=0;
 function gfxLost(){if(HI_RELOADING)return;const t=currentTarget();gfxLostT=t;if(t.t!=='title')saveNext(t);paused=true;$('menu').style.display='none';$('mini').style.display='none';
  try{if(AC)AC.suspend()}catch(e){}if(document.pointerLockElement)document.exitPointerLock();
@@ -5319,7 +5331,7 @@ addEventListener('pointerdown',s9preload,{once:true});addEventListener('keydown'
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)s9play('ui_select',.7)},true);
 let stepT=0,stepI=0;
 function s9steps(dt){if(!started||paused||over||!P.moving||P.hidden||P.pos.y>GY+.05)return;const run=keys.ShiftLeft||keys.ShiftRight||padSum().run;stepT-=dt*(run?1.9:1.1);if(stepT>0)return;stepT=.42;stepI^=1;
- let n;if(phase==='dance'||HI9.loc==='g')n='step_wood'+stepI;else if(inHome())n=Math.hypot(P.pos.x,P.pos.z-.5)<1.8?'step_rug0':'step_wood'+stepI;else n='step_hall'+stepI;s9play(n,.45,.92+Math.random()*.16)}
+ let n;if(phase==='chapter'&&window.HI10&&HI10.stepSnd&&HI10.stepSnd())n=HI10.stepSnd()+stepI;else if(phase==='dance'||HI9.loc==='g')n='step_wood'+stepI;else if(inHome())n=Math.hypot(P.pos.x,P.pos.z-.5)<1.8?'step_rug0':'step_wood'+stepI;else n='step_hall'+stepI;s9play(n,.45,.92+Math.random()*.16)}
 // ---------------- 2. MUSIC: the old licensed credits song is gone. Credits use a small synthesized loop (no copyrighted music). ----------------
 const CM9={on:false,g:null,iv:null,step:0,next:0};
 function creditsMusicStart(){const c=s9ctx();if(!c)return;try{if(c.state==='suspended')c.resume()}catch(e){}if(!CM9.g){CM9.g=c.createGain();CM9.g.connect(c.destination)}CM9.g.gain.cancelScheduledValues(c.currentTime);CM9.g.gain.setValueAtTime(0,c.currentTime);CM9.g.gain.linearRampToValueAtTime(.22*Math.max(0,Math.min(1,vol('music'))),c.currentTime+2.5);
@@ -5459,7 +5471,7 @@ async function netJoin(code,{host,mode}){if(!window.Trystero){toast('Online play
  const st=A('st'),hi=A('hi'),chat=A('chat'),mod=A('mod'),boop=A('boop'),story=A('story'),own=A('own');
  st.onMessage((d,c)=>{if(NET.kicked.has(c.userId))return;const p=peer9(c.userId);Object.assign(p.s,d);p.name=filter9(d.n||'Player').slice(0,16)||'Player';p.seen=performance.now()});
  hi.onMessage(async (d,c)=>{const p=peer9(c.userId);p.name=filter9(d.n||'Player').slice(0,16)||'Player';if(!p.announced){p.announced=1;chatSys(p.name+' joined')}
-  if(d.host&&!NET.host&&NET.code.includes('-')&&(await tag9(c.userId))===NET.code.split('-')[1]){NET.hostId=c.userId;NET.mode=d.mode||NET.mode;if(d.mode==='story'&&d.day&&phase==='hangout')HI9.followHost(d.day)}
+  if(d.host&&!NET.host&&NET.code.includes('-')&&(await tag9(c.userId))===NET.code.split('-')[1]){NET.hostId=c.userId;NET.mode=d.mode||NET.mode;if(d.mode==='story'&&d.ch&&window.HI10&&(phase==='hangout'||phase==='menu'))HI10.followHost(d.ch);else if(d.mode==='story'&&d.day&&phase==='hangout')HI9.followHost(d.day)}
   if(d.owner&&await verify9('owner:'+c.userId,d.owner))NET.owners.add(c.userId);
   for(const g of d.grants||[])if(await verify9('mod:'+NET.code.split('-')[0]+':'+g.u,g.sig)){NET.mods.add(g.u);NET.grants[g.u]=g.sig}
   if(d.muted&&c.userId===NET.hostId)d.muted.forEach(u=>NET.muted.add(u));
@@ -5467,7 +5479,7 @@ async function netJoin(code,{host,mode}){if(!window.Trystero){toast('Online play
  chat.onMessage((d,c)=>{if(NET.muted.has(c.userId)||NET.kicked.has(c.userId))return;const p=peer9(c.userId);const now=performance.now();if(now-(p.lastChat||0)<700)return;p.lastChat=now;chatAdd(p.name,filter9(d.m),role9(c.userId))});
  mod.onMessage(async (d,c)=>{let ok=isAuth9(c.userId);if(!ok&&d.grant)ok=await verify9('mod:'+NET.code.split('-')[0]+':'+c.userId,d.grant);if(!ok)return;modApply(d,c.userId)});
  boop.onMessage((d,c)=>{const p=NET.peers[c.userId];if(d.t===NET.me){fxBoop(P.pos);sfx('pop');toast((p?p.name:'Someone')+' booped you! ♥',1200)}else{const q=NET.peers[d.t];if(q&&q.root)fxBoop(q.root.position)}if(p&&p.root)playRemote(p,'wave',1.2)});
- story.onMessage((d,c)=>{if(c.userId!==NET.hostId||NET.host)return;if(d.t==='day')HI9.followHost(d.n);else if(d.t==='dance'&&!V9_LITE)begin(()=>startDance({story:!!d.story}))});
+ story.onMessage((d,c)=>{if(c.userId!==NET.hostId||NET.host)return;if(d.t==='day')HI9.followHost(d.n);else if(d.t==='ch'&&window.HI10)HI10.followHost(d.id);else if(d.t==='dance'&&!V9_LITE)begin(()=>startDance({story:!!d.story}))});
  own.onMessage(async (d,c)=>{if(d.sig&&await verify9('owner:'+c.userId,d.sig)){NET.owners.add(c.userId);refreshNames()}if(d.grant&&await verify9('mod:'+NET.code.split('-')[0]+':'+d.grant.u,d.grant.sig)){NET.mods.add(d.grant.u);NET.grants[d.grant.u]=d.grant.sig;refreshNames();if(d.grant.u===NET.me)chatSys('You are now a Moderator!')}});
  const onJoin=c=>{peer9(c.userId);sendHi(c.userId)};
  if(room.onUserJoin)room.onUserJoin(onJoin);else if(room.onPeerJoin)room.onPeerJoin(id=>onJoin({userId:id}));
@@ -5475,7 +5487,7 @@ async function netJoin(code,{host,mode}){if(!window.Trystero){toast('Online play
  if(room.onUserLeave)room.onUserLeave(onLeave);else if(room.onPeerLeave)room.onPeerLeave(id=>onLeave({userId:id}));
  if(room.onError)room.onError(e=>{if(e&&e.code&&e.code!=='relay-failed')console.warn('net',e.code)});
  sendHi(null,true);netHud(true);chatSys(host?('Room '+NET.code+' is open. Share the code with friends!'):('Joining room '+NET.code+'…'));return true}
-async function sendHi(target,ask){if(!NET.act.hi)return;const grants=Object.entries(NET.grants).map(([u,sig])=>({u,sig}));const d={n:NET.name,host:NET.host,mode:NET.mode,day:NET.mode==='story'?day:0,grants,muted:NET.host?[...NET.muted]:null,ask:!!ask};
+async function sendHi(target,ask){if(!NET.act.hi)return;const grants=Object.entries(NET.grants).map(([u,sig])=>({u,sig}));const d={n:NET.name,host:NET.host,mode:NET.mode,day:NET.mode==='story'?day:0,ch:(NET.mode==='story'&&phase==='chapter'&&window.HI10&&HI10.cur())||0,grants,muted:NET.host?[...NET.muted]:null,ask:!!ask};
  if(NET.owner)d.owner=await sign9('owner:'+NET.me);try{NET.act.hi.send(d,target?{target}:undefined)}catch(e){}}
 async function netLeave(){if(NET.room){try{await NET.room.leave()}catch(e){}}NET.room=null;NET.on=false;Object.keys(NET.peers).forEach(dropPeer);NET.act={};netHud(false)}
 HI9.leave=netLeave;
@@ -5491,7 +5503,7 @@ function buildAvatar(p){if(p.root||!tpl.furMain)return;p.root=new THREE.Group();
 function refreshNames(){for(const p of Object.values(NET.peers)){if(!p.tag)continue;const k=p.name+role9(p.uid);if(k!==p.tagKey){p.tag.material.map.dispose();p.tag.material.map=tagTex9(p.name,role9(p.uid));p.tagKey=k}}netList()}
 function playRemote(p,a,hold=0){for(const r of p.rigs||[])playR(r,a);p.cur=a;p.hold=hold}
 function updatePeers(dt){const now=performance.now();for(const p of Object.values(NET.peers)){if(now-p.seen>20000){dropPeer(p.uid);continue}if(!p.s||p.s.x==null)continue;if(!p.root){buildAvatar(p);if(!p.root)continue;p.root.position.set(p.s.x,p.s.y||0,p.s.z)}
- const s=p.s,sameLoc=(s.l||'w')===(phase==='dance'?'g':HI9.loc);p.root.visible=sameLoc&&(phase==='hangout'||phase==='school'||phase==='home'||phase==='homeEve'||phase==='dance');if(!p.root.visible)continue;
+ const s=p.s,sameLoc=(s.l||'w')===(phase==='dance'?'g':HI9.loc);p.root.visible=sameLoc&&(phase==='hangout'||phase==='school'||phase==='home'||phase==='homeEve'||phase==='dance'||phase==='chapter');if(!p.root.visible)continue;
  const k=Math.min(1,dt*10);p.root.position.x+=(s.x-p.root.position.x)*k;p.root.position.y+=((s.y||0)-p.root.position.y)*k;p.root.position.z+=(s.z-p.root.position.z)*k;p.root.rotation.y=lerpAng(p.root.rotation.y,(s.yw||0)+Math.PI,k);
  p.hum.visible=!s.f;p.fur.visible=!!s.f;if(p.hold>0)p.hold-=dt;else{const a=s.a||'idle';if(p.cur!==a)playRemote(p,a)}for(const r of p.rigs)r.mixer.update(dt)}}
 function localAnim(){for(const k in actions)if(actions[k]===cur)return k;return 'idle'}
@@ -5585,7 +5597,7 @@ function startTF(ent,toFur,o={}){if(ent.tf)return false;const D=toFur?2.5:1.4;
  const src=toFur?ent.hums():ent.furs(),dst=toFur?ent.furs():ent.hums();ent.tf.srcM=dzMats(src);ent.tf.dstM=dzMats(dst);if(!V9_LITE){ent.tf.srcM.forEach(dzPatch);ent.tf.dstM.forEach(dzPatch)}
  s9play('whoosh',.9,toFur?1:1.25);if(toFur)setTimeout(()=>s9play('tf_magic',.55),120);else s9play('tf_magic',.4,1.3);return true}
 HI9.tfState=()=>PL.tf?{t:+PL.tf.t.toFixed(2),D:PL.tf.D,to:PL.tf.to,mid:PL.tf.mid}:null;
-function updateTF(ent,dt){const s=ent.tf;if(!s)return;if(!s.v9){updateTF0(ent,dt);return}s.t+=dt;const t=s.t,src=s.to?ent.hums():ent.furs(),dst=s.to?ent.furs():ent.hums();const isPL=ent===PL;const root=ent.root.position;
+function updateTF(ent,dt){const s=ent.tf;if(!s)return;if(!s.v9){updateTF0(ent,dt);return}s.t+=dt;const t=s.t,src=s.to?ent.hums():ent.furs(),dst=s.to?ent.furs():ent.hums();const isPL=ent===PL;const root=ent.root.parent&&ent.root.parent!==scene?ent.root.getWorldPosition(new THREE.Vector3()):ent.root.position;
  // rim glow envelope
  const rim=s.to?ss(0,.35,t)*(1-ss(1.85,2.5,t)):ss(0,.15,t)*(1-ss(.95,1.4,t));
  // dissolve progress
@@ -5652,6 +5664,704 @@ function v9init(){try{applyTextures()}catch(e){console.warn('textures',e)}try{pl
  npcs.forEach((n,i)=>{n.uDance=i%2===1});}
 v9init();
 HI9.dbg={get phase(){return phase},pos:()=>[P.pos.x,P.pos.y,P.pos.z],setPos:(x,y,z,yaw)=>{P.pos.set(x,y,z);if(yaw!=null)P.yaw=yaw},tf:()=>tryTF(),form:()=>PL.form,get started(){return started},get paused(){return paused},peers:()=>Object.values(NET.peers).map(p=>({name:p.name,uid:p.uid,vis:!!(p.root&&p.root.visible),s:p.s,role:role9(p.uid)})),chat:()=>NET.chat.map(c=>(c.sys?'*':'')+(c.who||'')+':'+c.msg),me:()=>NET.me,frozen:()=>NET.frozen,anim:()=>localAnim(),props:()=>PROPS9.length,tex:()=>TEX9.applied,third:v=>{thirdP=v;setHead(!!v)},resume:()=>{paused=false;$('menu').style.display='none';$('clickMsg').style.display='none'}};
+
+
+// =====================================================================
+// ---------- v1.0: STORY CHAPTERS (chapter select, checkpoints, new places, mini-games) ----------
+// Every chapter is built in its own little area far from the school (x = AX), only while it is played,
+// and thrown away afterwards (keeps lite / Xbox / phones happy). Steps save a checkpoint in localStorage.
+// =====================================================================
+const HI10={};window.HI10=HI10;
+const AX=-700;
+const L10=LITE;
+const PKEY='hi10_prog';
+let PROG=(()=>{try{return Object.assign({done:{},cp:{},best:{}},JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){return {done:{},cp:{},best:{}}}})();
+function progSave(){try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
+const ALLCH=(()=>{try{return new URLSearchParams(location.search).get('chapters')==='all'}catch(e){return false}})();
+let CH=null;            // the running chapter
+const CHS=[];           // chapter definitions (filled in ch10_chapters.js)
+HI10.CHS=CHS;HI10.cur=()=>CH&&CH.def.id;
+function chIdx(id){return CHS.findIndex(c=>c.id===id)}
+function chUnlocked(i){if(i<=0||ALLCH)return true;const prev=CHS[i-1];if(PROG.done[prev.id])return true;if(prev.id==='c1'&&(+localStorage.getItem('hidingit_day')||1)>=6)return true;return false}
+function markDone(id){PROG.done[id]=1;delete PROG.cp[id];progSave()}
+HI10.markDone=markDone;HI10.prog=()=>JSON.parse(JSON.stringify(PROG));
+// ---------- world helpers ----------
+const lp=()=>({x:P.pos.x-AX,z:P.pos.z});
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function d2(x,z){const p=lp();return Math.hypot(p.x-x,p.z-z)}
+const MAT10={};
+function tmat(key,tile,opt={}){const k=key+'|'+tile+'|'+JSON.stringify(opt);if(!MAT10[k])MAT10[k]=texMat(key,tile,opt);return MAT10[k]}
+function cmat(c,r=.8,m=0,em){const k='c'+c+'|'+r+'|'+m+'|'+(em||0);if(!MAT10[k]){MAT10[k]=std(c,r,m);if(em!=null)MAT10[k].emissive=new THREE.Color(em)}return MAT10[k]}
+function A_add(o){CH.area.add(o);return o}
+function bx(w,h,d,mat,x,y,z,col=true,ry=0){const geo=mat&&mat.userData&&mat.userData.tile?uv9(new THREE.BoxGeometry(w,h,d),mat.userData.tile):new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=!L10;m.receiveShadow=true;A_add(m);
+ if(col){if(Math.abs(Math.sin(ry))>.7)colAdd(x,z,d,w);else colAdd(x,z,w,d)}return m}
+function colAdd(x,z,w,d){const c={x:AX+x,z,w,d,ch10:1};colliders.push(c);CH.cols.push(c);return c}
+function colDel(c){const i=colliders.indexOf(c);if(i>=0)colliders.splice(i,1);const j=CH.cols.indexOf(c);if(j>=0)CH.cols.splice(j,1)}
+function ground(key,w,d,tile,opt={},x=0,z=0){const mt=key?tmat(key,tile,opt):cmat(opt.c||0x55aa55);const g=new THREE.PlaneGeometry(w,d);if(key)uv9(g,tile);const m=new THREE.Mesh(g,mt);m.rotation.x=-Math.PI/2;m.position.set(x,opt.y||0,z);m.receiveShadow=true;A_add(m);return m}
+function bounds(x0,z0,x1,z1,h=0,mat=null){const t=.4;const W=x1-x0,D=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+ [[cx,z0,W+t,t],[cx,z1,W+t,t],[x0,cz,t,D+t],[x1,cz,t,D+t]].forEach(([x,z,w,d])=>{if(h>0&&mat)bx(w,h,d,mat,x,h/2,z);else colAdd(x,z,w,d)})}
+function room(x0,z0,x1,z1,h,wallMat,ceil){bounds(x0,z0,x1,z1,h,wallMat);if(ceil){const c=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),ceil);c.rotation.x=Math.PI/2;c.position.set((x0+x1)/2,h,(z0+z1)/2);A_add(c)}}
+function canvasPlane(w,h,draw,pw=512,ph=256){const t=canvasTex(pw,ph,draw);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));return m}
+function sign(txt,x,y,z,ry=0,w=2.4,h=.7,bg='#1c2540',fg='#ffd24a',sub){const m=canvasPlane(w,h,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.strokeStyle=fg;c.lineWidth=10;c.strokeRect(8,8,W-16,H-16);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.font='bold '+(sub?80:100)+'px Arial';c.fillText(txt,W/2,sub?H*.38:H/2);if(sub){c.font='bold 50px Arial';c.fillStyle='#fff';c.fillText(sub,W/2,H*.74)}},1024,Math.round(1024*h/w));m.position.set(x,y,z);m.rotation.y=ry;A_add(m);return m}
+const PM10={};
+function kload(file){const f=file.includes('/')?file:'models/'+file+'.glb';if(!PM10[f])PM10[f]=new Promise(res=>loader.load(f,g=>res(g.scene),undefined,e=>{console.warn('v1.0 model '+f+' not loaded',e&&e.message);res(null)}));return PM10[f]}
+// prop: Kenney CC0 model (k_*), scaled to `size` (height, or footprint when axis='xz')
+function prop(file,o){const piv=new THREE.Group();piv.position.set(o.x,o.y||0,o.z);piv.rotation.y=o.ry||0;A_add(piv);const area=CH.area;
+ if(o.col)colAdd(o.x,o.z,o.col[0],o.col[1]);
+ kload(file.includes('/')||file.startsWith('k_')?file:'k_'+file).then(sc=>{if(!sc||!CH||CH.area!==area)return;const m=sc.clone(true);const b=new THREE.Box3().setFromObject(m),sz=b.getSize(new THREE.Vector3());const cur=o.axis==='xz'?Math.max(sz.x,sz.z):sz.y;const s=(o.size||1)/Math.max(cur,1e-4);m.scale.setScalar(s);
+  const b2=new THREE.Box3().setFromObject(m),c=b2.getCenter(new THREE.Vector3());m.position.set(-c.x,-b2.min.y,-c.z);if(o.tint)m.traverse(q=>{if(q.isMesh){q.material=q.material.clone();q.material.color.multiply(new THREE.Color(o.tint))}});
+  m.traverse(q=>{if(q.isMesh){q.castShadow=!L10;q.receiveShadow=true}});piv.add(m);if(o.on)o.on(piv,m)});return piv}
+function nameTag(txt,col){const s=mkSprite(spriteTex(txt,col||'#ffffff',256,40),2.45,1.3);s.scale.y=.33;s.material.depthTest=true;s.visible=true;return s}
+// ---------- characters ----------
+// npc: a rigged kid / furry (BoyLow or FurryLow, tinted), or the capsule until the model has loaded
+function npc(o){const g=new THREE.Group();g.position.set(o.x||0,0,o.z||0);g.rotation.y=o.ry||0;A_add(g);
+ const n={g,o,rig:null,cap:null,goal:null,speed:o.speed||1.6,face:null,anim:o.anim||'idle',hold:0,name:o.name||'',bang:mkSprite(bangMap,2.75),heart:mkSprite(heartMap,2.75)};g.add(n.bang,n.heart);
+ if(o.name&&o.tag!==false){n.tag=nameTag(o.name.toUpperCase(),o.tagCol||'#ffffff');g.add(n.tag)}
+ n.build=()=>{if(n.rig)return true;const t=o.kind==='fur'?(tpl.fur||tpl.furMain):o.kind==='nala'?(tpl.nala||tpl.fur||tpl.furMain):tpl.boy;if(!t){if(!n.cap){n.cap=capsuleKid(o.tint||0x888888,o.sc||1);g.add(n.cap)}return false}
+  n.rig=makeRig(t,o.tint??0xffffff,o.amt??(o.kind==='fur'?.9:.7),o.sc||1,o.kind==='boy'||!o.kind?1:0);if(n.cap){g.remove(n.cap);n.cap=null}g.add(n.rig.wrap);if(o.extra)o.extra(n);return true};
+ n.build();CH.npcs.push(n);return n}
+function npcPlay(n,a,hold=0){if(hold>=1e8)n.base=a;n.anim=a;n.hold=hold;if(n.rig)playR(n.rig,a)}
+function npcTick(n,dt){if(!n.rig)n.build();const g=n.g;let moving=false;
+ if(n.goal){const dx=n.goal[0]-g.position.x,dz=n.goal[1]-g.position.z,d=Math.hypot(dx,dz);if(d<.15){n.goal=null;if(n.onArrive){const f=n.onArrive;n.onArrive=null;f()}}else{const sp=Math.min(n.speed,d*3);g.position.x+=dx/d*sp*dt;g.position.z+=dz/d*sp*dt;g.rotation.y=lerpAng(g.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*8));moving=sp>2.6?'run':'walk'}}
+ else if(n.face){const f=n.face==='P'?{x:P.pos.x-AX,z:P.pos.z}:n.face;g.rotation.y=lerpAng(g.rotation.y,Math.atan2(f.x-g.position.x,f.z-g.position.z),Math.min(1,dt*5))}
+ if(n.rig){if(n.hold>0)n.hold-=dt;if(moving)playR(n.rig,moving);else if(!busyR(n.rig))playR(n.rig,n.hold>0?n.anim:(n.base||'idle'));for(const b of n.rig.boneList)b.quaternion.copy(b.userData.rest);n.rig.mixer.update(dt)}}
+function walkTo(n,x,z,cb,sp){n.goal=[x,z];if(sp)n.speed=sp;n.onArrive=cb||null}
+function put(n,x,z,ry){const g=n.g||n.root;g.position.set(x,g.position.y,z);if(ry!=null)g.rotation.y=ry;n.goal=null;n.onArrive=null}
+// ent: a character that can transform (human rig <-> furry rig) with the same v0.9 transformation as the player
+function ent(o){const root=new THREE.Group();root.position.set(o.x||0,0,o.z||0);A_add(root);const humG=new THREE.Group(),furG=new THREE.Group();root.add(humG,furG);
+ const e={root,humG,furG,hum:null,fur:null,form:o.form||0,tf:null,color:o.color||0x4fa8ff,follow:false,goal:null,onArrive:null,speed:o.speed||2.2,face:null,o,anim:'idle',hold:0,hums(){return [humG]},furs(){return [furG]}};
+ if(o.name){e.tag=nameTag(o.name.toUpperCase(),o.tagCol||'#8cc4ff');root.add(e.tag)}
+ e.build=()=>{if(!e.hum&&tpl.boy){e.hum=makeRig(tpl.boy,o.humTint??0x2fd15a,o.humAmt??.75,o.sc||.95,1);humG.add(e.hum.wrap);if(o.humExtra)o.humExtra(e)}
+  const ft=o.furTpl==='nala'?(tpl.nala||tpl.fur||tpl.furMain):o.furTpl==='main'?tpl.furMain:(tpl.fur||tpl.furMain);if(!e.fur&&ft){e.fur=makeRig(ft,o.furTint??0x3d7dff,o.furAmt??.9,o.fsc||1,0);furG.add(e.fur.wrap)}
+  if(!e.hum&&!e.capH){e.capH=capsuleKid(o.humTint??0x2fd15a,.95);humG.add(e.capH)}if(e.hum&&e.capH){humG.remove(e.capH);e.capH=null}
+  if(!e.fur&&!e.capF){e.capF=capsuleKid(o.furTint??0x3d7dff,1);furG.add(e.capF)}if(e.fur&&e.capF){furG.remove(e.capF);e.capF=null}};
+ e.build();setForm(e,e.form);CH.ents.push(e);return e}
+function entRigs(e){return [e.hum,e.fur].filter(Boolean)}
+function entPlay(e,a,hold=0){if(hold>=1e8)e.base=a;e.anim=a;e.hold=hold;for(const r of entRigs(e))playR(r,a)}
+function entTick(e,dt){if(!e.hum||!e.fur)e.build();updateTF(e,dt);if(!e.tf){e.humG.visible=e.form===0;e.furG.visible=e.form===1}
+ const r=e.root;let moving=false;let goal=null,stop=1.7;
+ if(e.goal){goal={x:e.goal[0],z:e.goal[1]};stop=.12}else if(e.follow&&!(ev&&ev.lock)&&!CH.hid){const p=lp();goal=p}
+ if(goal&&!e.tf){const dx=goal.x-r.position.x,dz=goal.z-r.position.z,d=Math.hypot(dx,dz);
+  if(d>14&&!e.goal){r.position.set(P.pos.x-AX-fwd.x*1.6,0,P.pos.z-fwd.z*1.6)}
+  else if(d>stop){const sp=e.goal?e.speed:Math.min(4.6,1.6+(d-stop)*1.6);r.position.x+=dx/d*sp*dt;r.position.z+=dz/d*sp*dt;const w=V3(AX+r.position.x,0,r.position.z);collide(w);r.position.x=w.x-AX;r.position.z=w.z;r.rotation.y=lerpAng(r.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*10));moving=sp>3.2?'run':'walk'}
+  else if(e.goal){e.goal=null;if(e.onArrive){const f=e.onArrive;e.onArrive=null;f()}}}
+ if(!moving){const f=e.face==='P'||(!e.face&&(e.follow||(ev&&ev.lock)))?{x:P.pos.x-AX,z:P.pos.z}:e.face;if(f)r.rotation.y=lerpAng(r.rotation.y,Math.atan2(f.x-r.position.x,f.z-r.position.z),Math.min(1,dt*4))}
+ if(e.hold>0)e.hold-=dt;
+ for(const g of entRigs(e)){if(moving)playR(g,moving);else if(!busyR(g))playR(g,e.hold>0?e.anim:(e.base||'idle'));g.mixer.update(dt)}}
+function entTF(e,toFur,cb){if(e.form===(toFur?1:0)&&!e.tf){cb&&cb();return}startTF(e,toFur,{onDone(){cb&&cb()}})}
+// standard cast
+function mkKai(x,z,form=0){return ent({name:'Kai',x,z,form,humTint:0x2fd15a,furTint:0x3d7dff,color:0x4fa8ff,tagCol:'#8cc4ff'})}
+const C10={kai:0x3d7dff,milo:0xe0a43a,jordan:0x9a5cd9,ember:0xff8a1f,nala:0xa05cff};
+// ---------- interactables ----------
+function act(x,z,r,label,fn,o={}){const a={x,z,r,label,fn,o,on:true};CH.acts.push(a);if(o.marker!==false)a.mk=marker(x,z,o.mcol,o.my);return a}
+function actOff(a){if(!a)return;a.on=false;if(a.mk){CH.area.remove(a.mk);a.mk=null}}
+function marker(x,z,col=0xffd24a,y=2.1){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:spriteTex('▼','#ffd24a',64,56),color:col,depthTest:false,transparent:true}));s.scale.set(.42,.42,1);s.position.set(x,y,z);s.renderOrder=8;s.userData.by=y;A_step(s);CH.markers.push(s);return s}
+function pickup(x,z,o={}){const g=new THREE.Group();g.position.set(x,o.y??.8,z);A_step(g);const pk={x,z,g,o,on:true};
+ if(o.model){const pv=prop(o.model,{x:0,z:0,size:o.size||.45,axis:o.axis});CH.area.remove(pv);g.add(pv)}else{const m=new THREE.Mesh(new THREE.OctahedronGeometry(.2,0),cmat(o.col||0xffd24a,.3,.3,o.col||0x886600));g.add(m)}
+ if(!L10){try{const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:fx9t('glow'),color:o.glow||0xfff0a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.6}));gl.scale.set(1.1,1.1,1);g.add(gl)}catch(e){}}
+ CH.picks.push(pk);return pk}
+function spot(x,z,r,label){const s={x,z,r,label:label||'Hide'};CH.spots.push(s);return s}
+function zone(x,z,r,fn,o={}){const zn={x,z,r,fn,o,on:true};CH.zones.push(zn);if(o.marker)zn.mk=marker(x,z,o.mcol,o.my);return zn}
+// watcher: an npc that patrols and notices you (friendly "spotted!" - restart the checkpoint)
+function watcher(n,o){const w=Object.assign({n,path:o.path||[],pi:0,wait:0,range:7,fov:.55,rate:60,look:0},o);CH.watchers.push(w);if(w.path.length){put(n,w.path[0][0],w.path[0][1])}return w}
+function segHits(ax,az,bx_,bz){for(const c of CH.cols){if(c.noBlock)continue;const x0=c.x-AX-c.w/2,x1=c.x-AX+c.w/2,z0=c.z-c.d/2,z1=c.z+c.d/2;let t0=0,t1=1;const dx=bx_-ax,dz=bz-az;let ok=true;
+  for(const [p,q] of [[-dx,ax-x0],[dx,x1-ax],[-dz,az-z0],[dz,z1-az]]){if(Math.abs(p)<1e-9){if(q<0){ok=false;break}}else{const r=q/p;if(p<0){if(r>t1){ok=false;break}if(r>t0)t0=r}else{if(r<t0){ok=false;break}if(r<t1)t1=r}}}
+  if(ok&&t0<t1&&t1>.02&&t0<.98)return true}return false}
+function sees(w){const p=w.tgt?w.tgt():(CH.hid?null:lp());if(!p)return 0;const g=w.n.g;const dx=p.x-g.position.x,dz=p.z-g.position.z,d=Math.hypot(dx,dz)||.01;if(d>w.range)return 0;const fx=Math.sin(g.rotation.y),fz=Math.cos(g.rotation.y);if((dx*fx+dz*fz)/d<w.fov)return 0;if(w.cond&&!w.cond())return 0;if(segHits(g.position.x,g.position.z,p.x,p.z))return 0;return d}
+function watchTick(w,dt){const n=w.n;if(w.off)return;
+ if(!n.goal&&w.path.length>1){if(w.wait>0){w.wait-=dt;w.look+=dt*1.3;n.g.rotation.y+=Math.sin(w.look*2)*dt*1.2}else{w.pi=(w.pi+1)%w.path.length;const q=w.path[w.pi];walkTo(n,q[0],q[1],()=>{w.wait=q[2]??1.5},w.speed||1.4)}}
+ const d=sees(w);n.bang.visible=!!d&&susp>10;if(d&&!HI9.guest()){susp=Math.min(100,susp+dt*w.rate*(1.25-d/w.range));CH.seenT=.3}}
+// ---------- hiding ----------
+function hideAt(s){CH.hid=s;CH.hidPos=P.pos.clone();toast('Hiding… ('+K('E',GB('B'))+' to come out)',1400);sfx9('cloth',.7)}
+function unhide(){CH.hid=null;toast('You come out',800)}
+function sfx9(n,v=.7,r=1){try{s9play(n,v,r)}catch(e){}}
+// ---------- music (OpenGameArt CC0 loops, streamed) ----------
+const MUS10={a:null,k:''};
+function music(k,v=.42){if(MUS10.k===k&&MUS10.a)return;musicStop();if(!k)return;const a=new Audio('music/'+k+'.mp3');a.loop=true;a.volume=0;MUS10.a=a;MUS10.k=k;MUS10.v=v;const p=a.play();if(p&&p.catch)p.catch(()=>{});musicVol()}
+function musicVol(){const a=MUS10.a;if(!a)return;const t=Math.max(0,Math.min(1,MUS10.v*vol('music')*(CH&&CH.duck?.35:1)));a.volume+=(t-a.volume)*.08}
+function musicStop(){if(MUS10.a){try{MUS10.a.pause()}catch(e){}MUS10.a=null;MUS10.k=''}}
+HI10.music=()=>({k:MUS10.k,playing:!!(MUS10.a&&!MUS10.a.paused)});
+const SFX10=['step_grass0','step_grass1','step_snow0','step_snow1','step_conc0','step_conc1','step_carpet0','step_carpet1','book','cloth','confirm','pluck','question','jingle_ok','jingle_ch','shutter','fire','applause','birds','cheer'];
+// ---------- sky / lighting presets ----------
+function sky10(o){scene.background.setHex(o.bg);scene.fog.color.setHex(o.fog??o.bg);scene.fog.near=o.near??22;scene.fog.far=o.far??70;hemi.intensity=o.hemi??1.6;hemi.color.setHex(o.hc??0xcfe0ff);hemi.groundColor&&hemi.groundColor.setHex(o.hg??0x3a2a2a);sun.intensity=o.sun??2;sun.color.setHex(o.sc??0xfff1dd);roomLight.intensity=0}
+function skyReset(){hemi.groundColor&&hemi.groundColor.setHex(0x19101d);roomLight.intensity=14;roomLight.color.setHex(0xffd9a8);setSky('day')}
+function plight(col,int,dist,x,y,z){const l=new THREE.PointLight(col,int,dist,1.6);l.position.set(x,y,z);A_add(l);return l}
+
+
+// ---------- chapter runner ----------
+function A_step(o){(CH.stepG||CH.area).add(o);return o}
+function chClearStep(){if(!CH)return;endEv();if(CH.stepG){CH.area.remove(CH.stepG);disposeTree(CH.stepG)}CH.stepG=new THREE.Group();CH.area.add(CH.stepG);
+ CH.acts.length=0;CH.picks.length=0;CH.zones.length=0;CH.markers.length=0;CH.spots.length=0;for(const w of CH.watchers)w.n.bang.visible=false;CH.watchers.length=0;CH.tick=null;CH.hid=null;CH.onTF=null;CH.afterTF=null;CH.urgeRate=0;susp=0;urge=0;CH.seenT=0;CH.obj='';
+ for(const c of CH.stepCols||[])colDel(c);CH.stepCols=[]}
+function disposeTree(o){o.traverse(m=>{if(m.isMesh||m.isSprite||m.isPoints){try{if(m.geometry)m.geometry.dispose()}catch(e){}for(const mt of [].concat(m.material||[])){try{if(mt.map&&mt.map.isCanvasTexture)mt.map.dispose();if(!mt.userData||!mt.userData.tile)mt.dispose()}catch(e){}}}})}
+function stepCol(x,z,w,d){const c=colAdd(x,z,w,d);CH.stepCols.push(c);return c}
+function goStep(i,silent){if(!CH)return;CH.busy=false;chClearStep();CH.i=i;const id=CH.def.id;
+ if(i>0){PROG.cp[id]={i,at:Date.now()};progSave();if(!silent)toast('✓ Checkpoint saved',1100)}
+ try{CH.def.steps[i](API10)}catch(e){console.error('chapter step failed',id,i,e)}}
+function next(){if(!CH||CH.busy)return;CH.busy=true;const i=CH.i+1;if(i>=CH.def.steps.length){finishChapter();return}setTimeout(()=>{if(CH)goStep(i)},30)}
+function at(x,z,yaw){P.pos.set(AX+x,0,z);P.vy=0;if(yaw!=null)P.yaw=yaw;P.pitch=-.08}
+function obj(t){if(CH)CH.obj=t}
+function say(lines,cb,face){talk(lines.map(l=>Array.isArray(l)&&l.length===2?[l[0],l[1],Math.max(2.2,Math.min(6,l[1].length*.055))]:l),cb,{face:face||undefined})}
+function faceOf(n){return ()=>{const p=n.g?n.g.position:n.root.position;return {x:AX+p.x,z:p.z}}}
+function spotted(title){if(!CH||CH.spotting)return;CH.spotting=true;sfx9('question',.8);fadeMsg(title||'SPOTTED!');setTimeout(()=>{if(!CH)return;CH.spotting=false;toast('Back to the last checkpoint. Stay out of sight!',2200);goStep(CH.i,true)},900)}
+HI10.caught=(t,x)=>spotted(t);
+function chapterReset(){danceCleanup();endEv();qte=null;hideQ();timers.length=0;cine=null;tut=null;mom.visible=false;stopVoice();$('slats').style.display='none';
+ phase='chapter';day=1;over=false;stuck=false;urge=0;susp=0;kaiSus=0;P.hood=false;P.hidden=null;P.inClass=0;P.vy=0;P.lean=0;S={met:true,qte:true,qteDone:true,wed:'done',pa:false,apology:true};
+ kai.active=false;kai.root.visible=false;bully.active=false;bully.root.visible=false;npcs.forEach(n=>{n.on=false;n.g.visible=false});clearPickups();setForm(PL,0);GY=0;charRoot.visible=true}
+function startChapter(id,fromCp){const def=CHS[chIdx(id)];if(!def)return;if(def.builtin){const sv=+localStorage.getItem('hidingit_day')||1;begin(()=>sv>=6?startDance({story:true}):startDay(sv));return}
+ begin(()=>{if(CH)cleanupChapter();chapterReset();
+  CH={def,area:new THREE.Group(),cols:[],npcs:[],ents:[],acts:[],picks:[],zones:[],spots:[],watchers:[],markers:[],stepCols:[],i:0,t:0,f:{},hid:null,got:0,t0:performance.now(),noTF:def.noTF||null};
+  CH.area.position.set(AX,0,0);scene.add(CH.area);HI9.loc='c'+def.n;
+  try{def.build(API10)}catch(e){console.error('chapter build failed',id,e)}
+  sky10(def.sky||{bg:0x9ecbff});music(def.music);SFX10.forEach(n=>{try{s9load(n)}catch(e){}});
+  $('meters').style.visibility=def.meters?'':'hidden';$('dayHud').textContent='CHAPTER '+def.n+' · '+def.title.toUpperCase();fadeMsg('Chapter '+def.n+': '+def.title);
+  const i=fromCp&&PROG.cp[id]?Math.min(PROG.cp[id].i,def.steps.length-1):0;goStep(i,true);
+  if(typeof NET!=='undefined'&&NET.on&&NET.host&&NET.mode==='story')try{NET.act.story.send({t:'ch',id})}catch(e){}})}
+HI10.start=startChapter;
+function cleanupChapter(){if(!CH)return;const c=CH;CH=null;try{scene.remove(c.area);disposeTree(c.area)}catch(e){}for(const col of c.cols){const i=colliders.indexOf(col);if(i>=0)colliders.splice(i,1)}
+ musicStop();['birds','fire'].forEach(n=>{try{s9loop(n,false)}catch(e){}});charRoot.visible=true;skyReset();HI9.loc='w';$('prompt').innerHTML='';$('prompt')._pr='';MG.cancel();mom.visible=false;if(c.momPos)mom.position.copy(c.momPos);if(c.momRot)mom.rotation.copy(c.momRot);GY=0;thirdP=false;if(c.restore)try{c.restore()}catch(e){}}
+HI10.cleanup=cleanupChapter;
+function finishChapter(){if(!CH)return;const def=CH.def;const secs=Math.round((performance.now()-CH.t0)/1000);markDone(def.id);if(!PROG.best[def.id]||secs<PROG.best[def.id]){PROG.best[def.id]=secs;progSave()}
+ sfx9('jingle_ch',.8);try{fxConfetti(P.pos,60)}catch(e){}CH.duck=true;
+ if(def.finale){setTimeout(()=>{HI10.finaleRoll=true;rollV10();startRoll()},1800);return}
+ const nx=CHS[chIdx(def.id)+1];const mm=Math.floor(secs/60),ss=String(secs%60).padStart(2,'0');
+ openMini(`<div class="card"><h2>CHAPTER ${def.n} COMPLETE ★</h2><p>${def.outro||''}</p><p class="small">Time ${mm}:${ss}${CH.got?' · found '+CH.got:''}</p>${nx?`<button id="chNext">NEXT: CHAPTER ${nx.n} · ${nx.title.toUpperCase()}</button>`:''}<button id="chSel">CHAPTER SELECT</button><button id="chTitle">TITLE SCREEN</button></div>`);uiGuardUntil=performance.now()+600;
+ if(nx)$('chNext').onclick=()=>{closeMini();startChapter(nx.id)};$('chSel').onclick=()=>{closeMini();quitToTitle();setTimeout(()=>showPanel('pCh'),50)};$('chTitle').onclick=()=>{closeMini();quitToTitle()}}
+HI10.finish=finishChapter;
+// ---------- per frame ----------
+const _upd9=update;
+update=function(dt,t){_upd9(dt,t);if(phase==='chapter'&&CH)chTick(dt,t);else musicVol()};
+function chTick(dt,t){musicVol();if(!started||paused||over||P.inClass)return;CH.t+=dt;
+ if(CH.hid){P.pos.x=CH.hidPos.x;P.pos.z=CH.hidPos.z;if(camMode==='fp'){camera.position.y-=.7}}
+ for(const n of CH.npcs)npcTick(n,dt);for(const e of CH.ents)entTick(e,dt);
+ CH.seenT=Math.max(0,(CH.seenT||0)-dt);for(const w of CH.watchers)watchTick(w,dt);if(CH.seenT<=0)susp=Math.max(0,susp-dt*10);
+ if(CH.watchers.length&&susp>=99.5&&!HI9.guest())spotted();
+ for(const m of CH.markers)m.position.y=m.userData.by+Math.sin(t*3)*.12;
+ const lk=ev&&ev.lock;const p=lp();
+ for(const pk of CH.picks){if(!pk.on)continue;pk.g.rotation.y+=dt*2;pk.g.position.y=(pk.o.y??.8)+Math.sin(t*3+pk.x)*.1;if(!lk&&Math.hypot(p.x-pk.x,p.z-pk.z)<(pk.o.r||1.15)){pk.on=false;pk.g.visible=false;sfx('pick');CH.got++;try{fx9('star',V3(AX+pk.x,1,pk.z),{col:0xffe36b,s:.5,life:.7,v:V3(0,1.5,0)})}catch(e){}if(pk.o.onGet)pk.o.onGet(pk)}}
+ for(const z of CH.zones){if(!z.on||lk)continue;if(Math.hypot(p.x-z.x,p.z-z.z)<z.r){z.on=false;if(z.mk){z.mk.visible=false}z.fn(z)}}
+ // ears itch (some chapters): urge rises while human, pops out at 100
+ if(CH.urgeRate&&PL.form===0&&!PL.tf&&!lk&&!CH.hid&&!HI9.guest()){urge=Math.min(100,urge+dt*CH.urgeRate);if(urge>=100){urge=0;startTF(PL,true);toast(CH.urgeMsg||'Poof! Your ears popped out!',2000);if(CH.onPop)CH.onPop()}}
+ if(CH.anim)CH.anim(dt,t);if(CH.tick)CH.tick(dt,t);if(CH.amb)try{s9loop(CH.amb,true,CH.ambV||.2)}catch(e){}
+ if(CH.avatar)avatarTick(dt);
+ // prompt
+ let pr='';if(CH.hid)pr='Hidden · '+K('E',GB('B'))+' to come out';else if(!lk&&!uiOpen){const a=nearAct();if(a)pr=K('E',GB('B'))+' · '+a.label;else{const s=nearSpot();if(s)pr=K('E',GB('B'))+' · '+s.label}}
+ if(CH.hint&&!pr)pr=CH.hint;
+ if($('prompt')._pr!==pr){$('prompt')._pr=pr;$('prompt').innerHTML=pr}
+ $('state').textContent=(CH.avatar?(CH.avatar.form?'Kai (furry)':'Kai'):(PL.form?'DemonBunny':'Human'))+(CH.hid?' · hidden':'')}
+function nearAct(){const p=lp();let best=null,bd=1e9;for(const a of CH.acts){if(!a.on||(a.o.cond&&!a.o.cond()))continue;const d=Math.hypot(p.x-a.x,p.z-a.z);if(d<a.r&&d<bd){bd=d;best=a}}return best}
+function nearSpot(){const p=lp();for(const s of CH.spots)if(Math.hypot(p.x-s.x,p.z-s.z)<s.r)return s;return null}
+HI10.interact=function(){if(!CH||(ev&&ev.lock)||uiOpen)return;if(CH.hid){unhide();return}const a=nearAct();if(a){if(a.o.once!==false)actOff(a);sfx9('pluck',.5);a.fn(a);return}const s=nearSpot();if(s)hideAt(s)};
+const _int10=interact;interact=function(){if(phase==='chapter'&&CH){HI10.interact();return}_int10()};
+const _tf10=tryTF;tryTF=function(){if(phase==='chapter'&&CH){if(!started||over||inputLocked()||uiOpen)return;if(CH.avatar){avatarTF();return}if(CH.noTF){toast(CH.noTF,1500);return}if(CH.onTF&&CH.onTF(PL.form===0)===false)return}_tf10()};
+HI10.objText=()=>CH?`<b>CH ${CH.def.n} · ${CH.def.title.toUpperCase()}</b><br>${CH.obj||''}<br><small>${K('Z',GB('Y'))} change · ${K('E',GB('B'))} use / hide</small>`:'';
+// playing as someone else (Kai's chapter): swap the player's body for a rig that follows the camera
+function avatarTick(dt){const e=CH.avatar;if(!e.hum||!e.fur)e.build();charRoot.visible=false;e.root.position.set(P.pos.x-AX,P.pos.y,P.pos.z);e.root.rotation.y=P.yaw+Math.PI;updateTF(e,dt);if(!e.tf){e.humG.visible=e.form===0;e.furG.visible=e.form===1}
+ e.root.visible=thirdP||!!e.tf||camMode!=='fp';const run=keys.ShiftLeft||keys.ShiftRight||padSum().run;const a=P.moving?(run?'run':'walk'):'idle';for(const r of entRigs(e)){if(!busyR(r))playR(r,a);r.mixer.update(dt)}
+ if(e.tf){const s=e.tf,th=s.a0+s.t*1.5,c=P.pos;camera.position.set(c.x+Math.sin(th)*2.9,c.y+1.65,c.z+Math.cos(th)*2.9);camera.lookAt(c.x,c.y+1.15,c.z);e.root.visible=true}}
+function avatarTF(){const e=CH.avatar;if(e.tf)return;if(CH.onTF&&CH.onTF(e.form===0)===false)return;startTF(e,e.form===0,{onDone(){if(CH&&CH.afterTF)CH.afterTF(e.form)}});e.tf.a0=P.yaw}
+// ---------- other hooks into the base game ----------
+const _quit10=quitToTitle;quitToTitle=function(){cleanupChapter();_quit10()};
+const _resume10=resumeGame;resumeGame=function(){_resume10();if(phase==='chapter'&&CH&&!CH.def.meters)$('meters').style.visibility='hidden'};
+const _showMenu10=showMenu;showMenu=function(h,p,btn,act,extra){_showMenu10(h,p,btn,act,extra);const b=$('chBtn');if(b)b.style.display=extra?'':'none';const cp=$('chPause');if(cp)cp.style.display=(!extra&&h==='PAUSED'&&typeof NET!=='undefined'&&NET.on&&NET.host&&NET.mode==='story')?'':'none'};
+const _endScreen10=endScreen;endScreen=function(){if(danceStory)markDone('c1');if(HI10.finaleRoll){HI10.finaleRoll=false;creditsMusicStop(3);cleanupChapter();phase='menu';over=true;showMenu('THE END ♥',"You, Kai, and everyone who matters know the truth now, and nobody minds one bit. Ears, tail and all.<br>Thanks for playing <b>Hiding It v1.0</b>!<br><b>Made by GlamrockFreddyVRC</b>",'CHAPTER SELECT',()=>{quitToTitle();setTimeout(()=>showPanel('pCh'),50)},true);uiGuardUntil=performance.now()+600;return}_endScreen10()};
+HI10.followHost=id=>{if(!id||(CH&&CH.def.id===id))return;if(chIdx(id)<0)return;startChapter(id)};
+// chapter select panel
+function chPanelRender(){const el=$('chList');if(!el)return;el.innerHTML=CHS.map((c,i)=>{const un=chUnlocked(i),done=PROG.done[c.id],cp=PROG.cp[c.id];
+  return `<div class="chRow"><button class="chB" data-ch="${c.id}" ${un?'':'disabled'}><b>${c.n}</b> ${un?c.title:'🔒 Locked'}${done?' <span class="chD">✓</span>':''}${cp&&un&&!c.builtin?' <span class="chC">· continue</span>':''}<small>${un?c.blurb:'Finish chapter '+(c.n-1)+' to unlock'}</small></button>${cp&&un&&!c.builtin?`<button class="chR" data-chr="${c.id}" title="Start over">↺</button>`:''}</div>`}).join('');
+ el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const id=b.dataset.ch;startChapter(id,true)});el.querySelectorAll('[data-chr]').forEach(b=>b.onclick=()=>{delete PROG.cp[b.dataset.chr];progSave();startChapter(b.dataset.chr,false)})}
+const _showPanel10=showPanel;showPanel=function(id){if(id==='pCh')chPanelRender();_showPanel10(id)};
+HI10.panel=chPanelRender;
+function rollV10(){const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const R=window.HI10_ROLL||'';if(R)$('rollIn').innerHTML=R}
+HI10.dbg={get CH(){return CH},step:()=>CH&&CH.i,steps:()=>CH&&CH.def.steps.length,skip(){if(!CH)return;MG.cancel();endEv();if(uiOpen)closeMini();paused=false;$('clickMsg').style.display='none';CH.busy=false;next()},go:i=>goStep(i,true),lp,acts:()=>CH?CH.acts.filter(a=>a.on).map(a=>[a.label,a.x,a.z]):[],at,unhide,spots:()=>CH?CH.spots.length:0,npcs:()=>CH?CH.npcs.map(n=>[n.name,!!n.rig]):[],ents:()=>CH?CH.ents.map(e=>[e.o.name,!!e.hum,!!e.fur,e.form]):[],susp:()=>susp,obj:()=>CH&&CH.obj,picks:()=>CH?CH.picks.filter(p=>p.on).map(p=>[p.x,p.z]):[],mg:()=>MG.cur,act(i){const a=CH&&CH.acts.filter(a=>a.on)[i||0];if(!a)return null;actOff(a);a.fn(a);return a.label},zoneGo(i){const z=CH&&CH.zones.filter(z=>z.on)[i||0];if(!z)return false;at(z.x,z.z);return true},talk:()=>!!ev};
+
+
+// ---------- v1.0 mini-games (HTML cards: mouse, touch, keyboard and controller all work) ----------
+// Keyboard/controller: arrows / D-pad move between the big buttons, Enter / Space / A press.
+const MG={cur:null,raf:0,keys:null,timers:[]};
+MG.cancel=function(){cancelAnimationFrame(MG.raf);MG.raf=0;if(MG.keys){removeEventListener('keydown',MG.keys,true);MG.keys=null}MG.timers.forEach(clearTimeout);MG.timers=[];miniPadA=null;MG.cur=null};
+function mgT(fn,ms){const t=setTimeout(fn,ms);MG.timers.push(t);return t}
+function mgOpen(kind,html){MG.cancel();MG.cur=kind;openMini(`<div class="card mg10">${html}</div>`);uiGuardUntil=performance.now()+350}
+function mgEnd(score,done,o){MG.cancel();const pass=o.pass??0;const pct=Math.round(score*100);
+ if(score<pass){sfx('bad');openMini(`<div class="card mg10"><h2>${o.title}</h2><p>So close! ${pct}%. Want another go?</p><button id="mgRe">TRY AGAIN</button></div>`);uiGuardUntil=performance.now()+500;$('mgRe').onclick=()=>MG[o._kind](o,done);return}
+ sfx9('jingle_ok',.6);openMini(`<div class="card mg10"><h2>${o.title}</h2><p class="big">${o.rate?o.rate(score):pct>=90?'PERFECT!':pct>=60?'NICE!':'OK!'}</p><p>${o.after||''}</p><button id="mgOk">CONTINUE</button></div>`);uiGuardUntil=performance.now()+500;
+ const go=()=>{closeMini();paused=false;$('clickMsg').style.display='none';if(!PAD.using&&!window.HI_MOBILE)lockPtr();done(score)};$('mgOk').onclick=go;miniPadA=go}
+// 1) TIMING: press when the marker is in the green
+MG.timing=function(o,done){o._kind='timing';const N=o.rounds||5;let r=0,score=0,pos=0,dir=1,zone=0,last=performance.now();const w=o.w||.22,spd=o.spd||1.1;
+ const round=()=>{if(r>=N){mgEnd(score/N,done,o);return}r++;zone=.05+Math.random()*(.9-w);
+  mgOpen('timing',`<h2>${o.title} · ${r}/${N}</h2><p>${o.text||'Press when the marker is in the green!'}</p><div class="meter" id="mgM"><i style="left:${zone*100}%;width:${w*100}%"></i><b id="mgN"></b></div><button id="mgHit" class="mgBig">${o.label||'NOW!'}</button><p class="small">${K('SPACE / ENTER',GB('A'))} or tap</p>`);
+  $('mgHit').onclick=hit;$('mgM').onclick=hit;miniPadA=hit;last=performance.now();loop(last)};
+ const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;pos+=dir*spd*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}const n=$('mgN');if(n)n.style.left=(pos*100)+'%';MG.raf=requestAnimationFrame(loop)};
+ let lock=false;const hit=()=>{if(lock)return;lock=true;cancelAnimationFrame(MG.raf);const ok=pos>=zone&&pos<=zone+w;if(ok)score++;sfx(ok?'ok':'bad');const m=$('mgM');if(m)m.style.outline=ok?'3px solid #2bd46a':'3px solid #ff5a6e';mgT(()=>{lock=false;round()},420)};
+ round()};
+// 2) SIMON: watch the pattern, then repeat it
+MG.simon=function(o,done){o._kind='simon';const R=o.rounds||3,L0=o.len||3;const ic=o.icons||['★','♥','●','◆'],cols=['#ffb627','#ff5fa8','#33b6ff','#7dffb0'];let r=0,ok=0,seq=[],inp=[],showing=false;
+ const btns=()=>ic.map((c,i)=>`<button class="mgS" data-i="${i}" style="background:${cols[i]}">${c}<small>${['W','A','S','D'][i]}</small></button>`).join('');
+ const round=()=>{if(r>=R){mgEnd(ok/R,done,o);return}r++;seq=[];for(let i=0;i<L0+r-1;i++)seq.push(Math.floor(Math.random()*4));inp=[];
+  mgOpen('simon',`<h2>${o.title} · ${r}/${R}</h2><p id="mgTx">${o.text||'Watch…'}</p><div class="mgGrid">${btns()}</div>`);
+  document.querySelectorAll('.mgS').forEach(b=>b.onclick=()=>press(+b.dataset.i));
+  MG.keys=e=>{const m={KeyW:0,KeyA:1,KeyS:2,KeyD:3,Digit1:0,Digit2:1,Digit3:2,Digit4:3}[e.code];if(m!=null){e.preventDefault();e.stopPropagation();press(m)}};addEventListener('keydown',MG.keys,true);
+  showing=true;seq.forEach((v,k)=>mgT(()=>flashB(v),700+k*620));mgT(()=>{showing=false;const t=$('mgTx');if(t)t.textContent='Your turn! Repeat the pattern.'},700+seq.length*620)};
+ const flashB=i=>{const b=document.querySelector(`.mgS[data-i="${i}"]`);if(!b)return;b.classList.add('fl');sfx9('pluck',.6,.8+i*.15);mgT(()=>b.classList.remove('fl'),380)};
+ const press=i=>{if(showing)return;flashB(i);inp.push(i);const k=inp.length-1;if(inp[k]!==seq[k]){sfx('bad');mgT(round,500);return}if(inp.length===seq.length){ok++;sfx('ok');mgT(round,500)}};
+ round()};
+// 3) QUIZ: pick the right answer
+MG.quiz=function(o,done){o._kind='quiz';const Q=o.qs;let i=0,ok=0;
+ const show=()=>{if(i>=Q.length){mgEnd(ok/Q.length,done,o);return}const q=Q[i];mgOpen('quiz',`<h2>${o.title} · ${i+1}/${Q.length}</h2><p>${q.q}</p><div class="mgCol">${q.a.map((a,k)=>`<button class="mgA" data-k="${k}">${a}</button>`).join('')}</div>`);
+  document.querySelectorAll('.mgA').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const good=k===q.ok;if(good)ok++;sfx(good?'ok':'bad');b.style.background=good?'#2bd46a':'#a8344a';document.querySelectorAll('.mgA').forEach(x=>x.disabled=true);mgT(()=>{i++;show()},650)})};
+ show()};
+// 4) CATCH: slide the basket (the highlighted lane) to catch the good things
+MG.catch=function(o,done){o._kind='catch';const NL=o.lanes||3,goal=o.goal||8,T=o.time||22;let got=0,miss=0,items=[],t=0,spawn=0,last=performance.now();
+ mgOpen('catch',`<h2>${o.title}</h2><p>${o.text||''} <b id="mgSc">0/${goal}</b> · <span id="mgTm">${T}</span>s</p><div id="mgField" style="--nl:${NL}"></div><div class="mgLanes">${Array.from({length:NL},(_,i)=>`<button class="mgL" data-l="${i}">${o.basket||'▼'}</button>`).join('')}</div><p class="small">${K('← → / A D',GB('D-pad'))} or tap a lane</p>`);
+ const lanes=[...document.querySelectorAll('.mgL')];let cur=Math.floor(NL/2);const setL=i=>{cur=Math.max(0,Math.min(NL-1,i));lanes.forEach((b,k)=>b.classList.toggle('on',k===cur))};
+ lanes.forEach((b,k)=>{b.onclick=()=>setL(k);b.onfocus=()=>setL(k);b.onmouseenter=()=>setL(k)});setTimeout(()=>{try{lanes[cur].focus()}catch(e){}setL(cur)},30);
+ MG.keys=e=>{const d={KeyA:-1,KeyD:1}[e.code];if(d){e.preventDefault();e.stopPropagation();setL(cur+d);try{lanes[cur].focus()}catch(er){}}};addEventListener('keydown',MG.keys,true);miniPadA=()=>{};
+ const F=$('mgField');const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;spawn-=dt;
+  const a=document.activeElement;const fi=lanes.indexOf(a);if(fi>=0&&fi!==cur)setL(fi);
+  if(spawn<=0){spawn=.62+Math.random()*.4;const good=Math.random()>(o.badRate??.28);const el=document.createElement('i');el.className='mgI '+(good?'g':'b');el.textContent=good?(o.good||'★'):(o.bad||'●');const l=Math.floor(Math.random()*NL);el.style.left=((l+.5)/NL*100)+'%';F.appendChild(el);items.push({el,l,y:0,good,sp:.42+Math.random()*.25+t*.006})}
+  for(let k=items.length-1;k>=0;k--){const it=items[k];it.y+=it.sp*dt;it.el.style.top=(it.y*100)+'%';if(it.y>=.9){if(it.l===cur){if(it.good){got++;sfx('pick')}else{got=Math.max(0,got-1);sfx('bad')}}it.el.remove();items.splice(k,1)}}
+  const sc=$('mgSc');if(sc)sc.textContent=got+'/'+goal;const tm=$('mgTm');if(tm)tm.textContent=Math.max(0,Math.ceil(T-t));
+  if(got>=goal||t>=T){mgEnd(Math.min(1,got/goal),done,o);return}MG.raf=requestAnimationFrame(loop)};MG.raf=requestAnimationFrame(loop)};
+// 5) ORDER: remember the order, then pick it
+MG.order=function(o,done){o._kind='order';const need=o.show;let k=0,ok=0;
+ mgOpen('order',`<h2>${o.title}</h2><p>${o.text||'Remember this!'}</p><div class="mgOrd">${need.map(x=>`<span>${x}</span>`).join('')}</div><p class="small">Get ready…</p>`);
+ mgT(()=>{const ch=o.choices;mgOpen('order',`<h2>${o.title}</h2><p>${o.ask||'Pick them in order!'} <b id="mgK">1/${need.length}</b></p><div class="mgGrid g3">${ch.map((c,i)=>`<button class="mgO" data-i="${i}">${c}</button>`).join('')}</div>`);
+  document.querySelectorAll('.mgO').forEach(b=>b.onclick=()=>{const good=ch[+b.dataset.i]===need[k];if(good){ok++;sfx('ok')}else sfx('bad');b.style.outline=good?'3px solid #2bd46a':'3px solid #ff5a6e';k++;const kk=$('mgK');if(kk)kk.textContent=Math.min(k+1,need.length)+'/'+need.length;if(k>=need.length)mgT(()=>mgEnd(ok/need.length,done,o),400)})},o.ms||3200)};
+// 6) CHOICE: what do you say? (no wrong answers count against you, but the kind ones are rewarded)
+MG.choose=function(o,done){o._kind='choose';mgOpen('choose',`<h2>${o.title}</h2><p>${o.text}</p><div class="mgCol">${o.opts.map((a,k)=>`<button class="mgA" data-k="${k}">${a}</button>`).join('')}</div>`);
+ document.querySelectorAll('.mgA').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;MG.cancel();closeMini();paused=false;$('clickMsg').style.display='none';if(!PAD.using&&!window.HI_MOBILE)lockPtr();done(k)})};
+HI10.MG=MG;
+
+
+// =====================================================================
+// ---------- v1.0 CHAPTERS 1-6 ----------
+// =====================================================================
+const API10={};
+function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function scatter(kinds,n,x0,z0,x1,z1,seed,avoid,o={}){const r=rng(seed);let i=0;for(let k=0;i<n&&k<n*30;k++){const x=x0+r()*(x1-x0),z=z0+r()*(z1-z0);if(avoid&&avoid(x,z))continue;const kind=kinds[Math.floor(r()*kinds.length)];prop(kind,{x,z,ry:r()*6.28,size:(o.size||4)*(.8+r()*.45),col:o.col?[o.col,o.col]:null});i++}}
+function crowd(list,o={}){const out=[];const cap=L10?Math.min(list.length,o.liteCap||4):list.length;for(let i=0;i<cap;i++){const [x,z,ry,tint,nm]=list[i];out.push(npc({x,z,ry,tint:tint??KID_TINT[i%KID_TINT.length],sc:.88+((i*37)%14)/100,name:nm||'',tag:!!nm}))}return out}
+function waterPlane(w,d,x,z,col=0x3a8fd0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:col,roughness:.15,metalness:.2,transparent:true,opacity:.88}));m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);A_add(m);return m}
+function waterDisc(r,x,z,col=0x3a8fd0){const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),new THREE.MeshStandardMaterial({color:col,roughness:.15,metalness:.2}));m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);A_add(m);return m}
+function hugHearts(p,n=6){for(let i=0;i<(L10?3:n);i++)try{fx9('',V3(AX+p.x+(Math.random()-.5)*.8,1.6+Math.random()*.6,p.z+(Math.random()-.5)*.8),{map:heartMap,add:false,s:.3,life:1.4,v:V3((Math.random()-.5)*.6,1,(Math.random()-.5)*.6)})}catch(e){}}
+function entPos(e){return e.root?e.root.position:e.g.position}
+HI10.stepSnd=()=>CH&&CH.def.step;
+
+// ---------------- CHAPTER 1 (the original story) ----------------
+CHS.push({id:'c1',n:1,title:'School Week',builtin:true,blurb:'Monday to Friday, hiding your ears, then the School Dance.'});
+
+// ---------------- CHAPTER 2: WEEKEND AT THE PARK ----------------
+CHS.push({id:'c2',n:2,title:'Weekend at the Park',blurb:'Ice cream with Kai… until Kai sneezes.',music:'happy',step:'step_grass',amb:'birds',
+ sky:{bg:0x9fd4ff,fog:0xbfe3ff,near:30,far:85,hemi:1.7,sun:2.3},
+ outro:'Kai stayed hidden, the soccer kids saw nothing, and you caught almost every frisbee.',
+ build(){CH.amb='birds';ground('grass',64,64,3,{c:0xcfe8b0});ground('dirt',4,56,2.5,{y:.012,c:0xd9c09a},0,0);ground('dirt',30,4,2.5,{y:.013,c:0xd9c09a},0,2);bounds(-30,-30,30,30);
+  for(let x=-28;x<=28;x+=4){prop('fence_simple',{x,z:-29.5,size:1.1,axis:'xz'});prop('fence_simple',{x,z:29.5,size:1.1,axis:'xz'})}
+  scatter(['tree_oak','tree_default','tree_fat','tree_pineRoundA'],L10?16:30,-28,-28,28,28,7,(x,z)=>Math.abs(x)<4||Math.hypot(x-10,z+8)<8||Math.hypot(x-6,z-11)<5||Math.hypot(x+12,z-6)<5||Math.hypot(x,z+16)<8||Math.abs(z-2)<3,{size:5.5,col:1});
+  scatter(['flower_redA','flower_yellowA','flower_purpleA','grass_large'],L10?20:50,-28,-28,28,28,11,(x,z)=>Math.abs(x)<2.5,{size:.5});
+  waterDisc(5.5,10,-8);colAdd(10,-8,8.4,8.4).noBlock=true;for(const [x,z] of [[8,-6],[12,-9],[9.5,-10.5],[11.5,-6]])prop('lily_large',{x,z,y:.04,size:.7,axis:'xz'});
+  // ice cream cart
+  bx(2.4,1.1,1.1,cmat(0xffffff,.6),6,.55,11);bx(2.5,.12,1.2,cmat(0xff8fb0,.5),6,1.16,11,false);const um=new THREE.Mesh(new THREE.ConeGeometry(1.7,.7,12),cmat(0xff5f8a,.6));um.position.set(6,2.6,11);A_add(um);bx(.07,1.5,.07,cmat(0xdddddd),6,1.9,11,false);
+  sign('ICE CREAM',6,1.6,10.42,Math.PI,1.6,.38,'#ff5f8a','#ffffff');prop('ice-cream-cne',{x:5.4,y:1.22,z:11,size:.35});prop('ice-cream-cup',{x:6.6,y:1.22,z:11,size:.3});
+  // play tunnel (hide spot)
+  const tun=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,4,20,1,true,0,Math.PI),new THREE.MeshStandardMaterial({color:0xffb627,roughness:.6,side:THREE.DoubleSide}));tun.rotation.z=Math.PI/2;tun.rotation.y=Math.PI/2;tun.position.set(-12,0,6);A_add(tun);
+  bx(1.6,.15,.15,cmat(0x33b6ff),-12,.07,4,false);sign('PLAY TUNNEL',-12,2.2,3.6,0,1.8,.4,'#33b6ff','#ffffff');
+  // slide
+  bx(.8,2.2,.8,cmat(0xff5fa8),-16,1.1,-6);const sl=new THREE.Mesh(new THREE.BoxGeometry(.8,.1,3.2),cmat(0x7dffb0,.4));sl.position.set(-16,1.15,-4.3);sl.rotation.x=-.6;A_add(sl);
+  // soccer field
+  ground(null,12,10,1,{c:0x7cc46a,y:.011},0,-16);for(const s of[-1,1]){bx(.1,1.2,.1,cmat(0xffffff),s*1.5,.6,-21.5,false);bx(3,.1,.1,cmat(0xffffff),0,1.2,-21.5,false)}
+  CH.ball=new THREE.Mesh(new THREE.SphereGeometry(.16,14,10),cmat(0xffffff,.5));CH.ball.position.set(0,.16,-16);A_add(CH.ball);
+  for(const [x,z,r] of [[-3,8,0],[3,-4,Math.PI],[-4,-10,Math.PI/2]])prop('k_bench',{x,z,ry:r,size:1.6,axis:'xz',col:[1.6,.5]});
+  for(const [x,z] of [[-8,12],[-14,2],[-10,10],[-17,8],[14,14],[16,-18]])prop('plant_bushLarge',{x,z,size:1.4});
+  sign('MAPLE PARK',0,2.2,27.5,Math.PI,3,.8,'#2d5a27','#ffffff','open every day');
+  CH.anim=(dt,t)=>{if(CH.ball){CH.ball.position.set(Math.sin(t*.7)*3,.16+Math.abs(Math.sin(t*3))*.5,-16+Math.cos(t*.5)*2)}};
+  CH.kai=mkKai(1.5,21,0);CH.vend=npc({x:6,z:12.2,ry:Math.PI,tint:0xffffff,amt:.0,sc:1.12,name:'Mr. Pepper',anim:'idle'});
+  CH.kids=crowd([[-2,-14,0,0xd9573d],[2,-18,Math.PI,0x3ac47d],[0,-12,Math.PI/2,0xf27ab8]]);
+ },
+ steps:[
+  ()=>{at(0,25,0);const k=CH.kai;put(k,1.5,22);setForm(k,0);k.follow=false;k.face='P';
+   say([['Kai','You made it! Perfect day for the park.'],['You','As long as my ears stay put.'],['Kai','Ice cream first. My treat!']],()=>{k.follow=true;k.face=null});
+   obj('Walk with Kai to the <b>ice cream cart</b>.');zone(6,13.5,2.6,()=>next(),{marker:true})},
+  ()=>{const k=CH.kai;k.follow=true;at(5,14.5,0);put(k,7,14.5);obj('Order at the cart.');
+   act(6,13,2.4,'Order ice cream',()=>{say([['Mr. Pepper','Two cones? What flavours, kids?'],['Kai','Mint, then chocolate, then berry. In that order! Remember it for me?']],()=>MG.order({title:'ICE CREAM ORDER',text:'Kai wants these scoops, in this order:',show:['Mint','Chocolate','Berry'],choices:['Vanilla','Berry','Lemon','Mint','Cherry','Chocolate'],ask:'Tell Mr. Pepper the scoops in order!',pass:.34,after:'Two towering cones!'},()=>{say([['Mr. Pepper','Enjoy!'],['Kai','Mmm… brain freeze… ah… AH…']],()=>next())}),faceOf(CH.vend))})},
+  ()=>{const k=CH.kai;put(k,7,13);k.follow=false;at(5,14.5,-Math.PI/2);
+   say([['Kai','ACHOO!'],{do(){entTF(k,true)},wait:2.6},['You','Kai! Your ears! Your… everything!'],['Kai','The soccer kids are heading this way! Hide me, quick!']],()=>{k.follow=true;
+    obj('Lead Kai to the <b>play tunnel</b> (west) before the soccer kids see him. He follows you.');$('meters').style.visibility='';$('susLbl').textContent='SPOTTED';
+    const paths=[[[0,-12],[4,4,1],[8,6,1.5],[2,-10]],[[-6,-14],[-6,0,1],[-2,8,2],[-8,-6]],[[3,-17],[10,2,1],[-4,2,1],[3,-14]]];
+    CH.kids.forEach((n,i)=>watcher(n,{path:paths[i%3],range:9,fov:.5,rate:55,speed:1.5,tgt:()=>({x:k.root.position.x,z:k.root.position.z}),cond:()=>k.form===1}));
+    zone(-12,6,2.2,()=>{k.follow=false;k.goal=[-12,6];CH.watchers.forEach(w=>w.off=true);next()},{marker:true})})},
+  ()=>{const k=CH.kai;put(k,-12,6.3);k.root.position.set(-12,0,6.3);setForm(k,1);k.follow=false;k.face='P';at(-12,4.2,0);$('meters').style.visibility='hidden';
+   say([['Kai','Okay. Okay okay okay.'],['You',"Breathe with me. In… and out."]],()=>MG.timing({title:'CALM KAI DOWN',text:'Press when the breath marker is in the green.',rounds:4,w:.26,spd:.8,label:'BREATHE',pass:.5,after:'Kai relaxes…'},()=>{entTF(k,false,()=>say([['Kai',"Phew. Thanks. You're a lifesaver."],['You','Bless you, by the way.']],()=>next()))}),faceOf(k))},
+  ()=>{const k=CH.kai;put(k,-9,4);setForm(k,0);k.follow=true;at(-10,2,Math.PI/2);obj('Play <b>frisbee</b> with Kai on the path.');
+   act(0,2,2.6,'Play frisbee',()=>{say([['Kai','Catch the frisbees, dodge the pinecones!']],()=>MG.catch({title:'FRISBEE CATCH',text:'Catch ◎, dodge ▲',good:'◎',bad:'▲',goal:8,time:24,pass:.5,after:'Kai is impressed.'},()=>{say([['Kai','Best weekend ever. Same time next week?'],['You','Only if you bring tissues.'],['Kai','Deal!']],()=>next())}))})}
+ ]});
+
+// ---------------- CHAPTER 3: FIELD TRIP TO THE AQUARIUM ----------------
+const FISH=['fish_blue','fish_green','fish_orange','fish_pink','fish_red','fish_grey_long_a'];
+function fishTank(x,z,w,h,d,ry,n){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;A_add(g);
+ const glass=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:0x4fb8ff,transparent:true,opacity:.28,roughness:.05,metalness:.1,emissive:0x0a3a66,depthWrite:false}));glass.position.y=.6+h/2;g.add(glass);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(w+.1,.6,d+.1),cmat(0x1a2233,.6));base.position.y=.3;g.add(base);
+ const sand=new THREE.Mesh(new THREE.BoxGeometry(w-.05,.12,d-.05),cmat(0xe8d6a0,.9));sand.position.y=.66;g.add(sand);
+ const fl=[];for(let i=0;i<(L10?Math.ceil(n/2):n);i++){const t=TL9.load('tex/fish/'+FISH[i%FISH.length]+'.png');t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(.55,.42),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));m.position.set(0,.9+Math.random()*(h-.6),(Math.random()-.5)*(d-.2));g.add(m);fl.push({m,ph:Math.random()*6,sp:.3+Math.random()*.4,w:(w-.6)/2})}
+ for(let i=0;i<3;i++){const t=TL9.load('tex/fish/background_seaweed_'+(i%2?'c':'a')+'.png');t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(.5,1),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));s.position.set(-w/2+.4+i*(w-.8)/2,1.2,-d/2+.15);g.add(s)}
+ const wp=new THREE.Vector3(x,0,z);colAdd(x,z,Math.abs(Math.cos(ry))>.5?w:d,Math.abs(Math.cos(ry))>.5?d:w);
+ CH.fish.push(...fl);return g}
+CHS.push({id:'c3',n:3,title:'Field Trip: The Aquarium',blurb:'Fish facts, a chilly tunnel and a tail that wants out.',music:'calm',step:'step_conc',
+ sky:{bg:0x06121f,fog:0x06121f,near:16,far:46,hemi:.9,hc:0x6fb8ff,hg:0x101820,sun:.35},meters:false,
+ outro:'Worksheet done, fish fed, tail hidden. Ms. Reed gave your pair a gold star.',
+ build(){CH.fish=[];ground('aquatile',32,42,1.6,{r:.35});room(-16,-21,16,21,5,tmat('plaster',2,{c:0x7fa6c8}),cmat(0x0b1a2a,.9));
+  fishTank(-14.6,-10,6,2.2,1.2,Math.PI/2,6);fishTank(-14.6,4,6,2.2,1.2,Math.PI/2,6);fishTank(14.6,-10,6,2.2,1.2,-Math.PI/2,6);fishTank(14.6,4,6,2.2,1.2,-Math.PI/2,6);fishTank(0,-19.6,10,2.6,1.2,0,9);
+  // big round tank in the middle
+  const rt=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,3.4,28,1,true),new THREE.MeshStandardMaterial({color:0x5fc4ff,transparent:true,opacity:.25,emissive:0x0a3a66,side:THREE.DoubleSide,depthWrite:false}));rt.position.set(0,2.3,-4);A_add(rt);bx(5.4,.6,5.4,cmat(0x1a2233),0,.3,-4);
+  CH.ring=[];for(let i=0;i<(L10?4:8);i++){const t=TL9.load('tex/fish/'+FISH[i%FISH.length]+'.png');t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(.7,.5),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));A_add(m);CH.ring.push({m,a:i/8*6.28,y:1.3+(i%3)*.7,r:1.3+(i%2)*.8})}
+  for(const [x,z] of [[-10,-6],[10,-6],[-10,10],[10,10],[0,8]])plight(0x3aa0ff,L10?10:18,14,x,3.8,z);
+  [[-14,-10],[-14,4],[14,-10],[14,4]].forEach(([x,z],i)=>{});
+  // gift shop + changing booth
+  bx(6,.1,6,cmat(0x2a2030),11,.05,15,false);sign('GIFT SHOP',11,3.2,12,Math.PI,2.6,.6,'#ffb627','#1a0a10');
+  for(const [x,z] of [[9,16],[13,16]])bx(1.2,1.6,.5,cmat(0x7a5230,.7),x,.8,z);prop('bear',{x:9,y:1.6,z:16,size:.45});prop('present-b-round',{x:13,y:1.6,z:16,size:.4});
+  // booth: three walls + a curtain
+  bx(.1,2.4,1.6,cmat(0x6a4a8a),13.4,1.2,19.2);bx(.1,2.4,1.6,cmat(0x6a4a8a),15.2,1.2,19.2);bx(1.9,2.4,.1,cmat(0x6a4a8a),14.3,1.2,20);const cur=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.2),tmat('velvet',.8,{c:0x8a4fd9}));cur.position.set(14.3,1.2,18.42);cur.rotation.y=Math.PI;A_add(cur);CH.curtain=cur;sign('CHANGING',14.3,2.7,18.38,Math.PI,1.2,.3,'#6a4a8a','#fff');
+  sign('SEA LIFE AQUARIUM',0,3.9,20.7,Math.PI,6,1,'#0b3a66','#8fe0ff','class trip day');
+  // fact plaques
+  CH.facts=[['Clownfish','Clownfish live safely inside sea anemones.',-13.5,-10],['Octopus','An octopus has THREE hearts!',-13.5,4],['Seahorse','Seahorse dads carry the babies.',13.5,-10],['Sea turtle','Sea turtles can hold their breath for hours.',13.5,4]];
+  CH.facts.forEach(([t,,x,z])=>sign(t.toUpperCase(),x+(x<0?1.1:-1.1),1.5,z+3.4,x<0?Math.PI/2:-Math.PI/2,1.2,.4,'#ffd24a','#1a0a10'));
+  CH.anim=(dt)=>{for(const f of CH.fish){f.ph+=dt*f.sp;f.m.position.x=Math.sin(f.ph)*f.w;f.m.scale.x=Math.cos(f.ph)>0?1:-1}for(const f of CH.ring){f.a+=dt*.45;f.m.position.set(Math.cos(f.a)*f.r,f.y+Math.sin(f.a*2)*.1,-4+Math.sin(f.a)*f.r);f.m.rotation.y=-f.a}};
+  CH.kai=mkKai(1.5,15,0);CH.teach=npc({x:-2,z:16,ry:Math.PI,tint:0x5a7fb5,sc:1.14,name:'Ms. Reed'});
+  CH.kids=crowd([[-6,8,0],[6,-2,1],[-4,-12,2],[8,12,3]]);
+ },
+ steps:[
+  ()=>{at(0,18,0);const k=CH.kai;put(k,1.6,17);setForm(k,0);k.follow=true;CH.teach.face='P';CH.n=0;
+   say([['Ms. Reed','Stay with your buddy and find all four FACT signs for your worksheet!'],['Kai','Buddy system! That is us.']],null,faceOf(CH.teach));
+   const upd=()=>obj(`Find the <b>fact signs</b> by the tanks: ${CH.n}/4`);upd();
+   CH.facts.forEach(([t,f,x,z])=>act(x+(x<0?1.4:-1.4),z+3,1.9,'Read: '+t,()=>{CH.n++;sfx9('book',.6);toast('<b>'+t+':</b> '+f,3000);upd();if(CH.n>=4)setTimeout(next,1200)}));
+   CH.kids.forEach((n,i)=>{const p=[[[-6,8],[-6,-6,2],[6,-6,2],[6,8,2]],[[6,-2],[-8,-2,2]],[[-4,-12],[4,-12,2]],[[8,12],[-8,12,2]]][i];if(p)watcher(n,{path:p,range:0,speed:1.2})})},
+  ()=>{CH.kai.follow=true;obj('Fill in the worksheet.');
+   MG.quiz({title:'WORKSHEET',pass:.5,qs:[{q:'How many hearts does an octopus have?',a:['One','Two','Three'],ok:2},{q:'Who carries the baby seahorses?',a:['The dads','The moms','Nobody'],ok:0},{q:'Where do clownfish hide?',a:['In sea anemones','In caves','In sand'],ok:0},{q:'Sea turtles can hold their breath for…',a:['Seconds','Hours','Years'],ok:1}],after:'Ms. Reed will love this.'},()=>next())},
+  ()=>{const k=CH.kai;k.follow=true;at(0,-9,Math.PI);put(k,1.4,-8.5);CH.urgeRate=7;CH.urgeMsg='Too late… your tail POPPED out!';CH.inBooth=false;CH.was=0;$('meters').style.visibility='';$('susLbl').textContent='NOTICED';
+   say([['You','Brr, the shark tunnel is freezing…'],['You','Uh oh. My tail is tingling.'],['Kai','The gift shop has a changing booth. Go, go!']]);
+   obj('Your tail wants out! Get to the <b>changing booth</b> in the gift shop (south-east), then change there in private.');
+   CH.kids.forEach((n,i)=>{const p=[[[-6,8],[6,8,1],[6,-6,1],[-6,-6,1]],[[10,-2],[-8,-2,1]],[[-4,-14],[6,-14,1],[6,12,1]],[[8,10],[-8,10,1]]][i];if(p)watcher(n,{path:p,range:8,fov:.5,rate:70,speed:1.4,cond:()=>PL.form===1||(!!PL.tf&&!CH.inBooth)})});
+   act(14.3,17.6,1.6,'Step into the changing booth',()=>{CH.inBooth=true;CH.hid={x:14.3,z:19.2};CH.hidPos=V3(AX+14.3,0,19.2);P.pos.copy(CH.hidPos);P.yaw=0;CH.urgeRate=0;CH.curtain.position.z=18.5;obj('Safe! Press '+K('Z',GB('Y'))+' to let your tail out, then change back.')},{cond:()=>!CH.inBooth});
+   CH.onTF=toFur=>{if(!CH.inBooth&&!toFur){toast('Not here! Someone might see. Get to the booth.',1600);return false}};
+   CH.tick=()=>{if(CH.inBooth){CH.hid=CH.hid||{};if(PL.form===1)CH.was=1;if(CH.was&&PL.form===0&&!PL.tf){CH.inBooth=false;CH.hid=null;$('meters').style.visibility='hidden';say([['You','Phew. Much better.'],['Kai','Nobody saw a thing. Come on, the fish show is starting!']],()=>next())}}}},
+  ()=>{const k=CH.kai;k.follow=true;at(0,-14,Math.PI);put(k,1.2,-14);obj('Help the diver feed the fish.');CH.teach.g.position.set(-2,0,-13);CH.teach.face='P';
+   act(0,-17.2,2.4,'Feed the fish',()=>MG.simon({title:'FISH FEEDING',text:'The diver taps the glass in a pattern. Watch…',icons:['◆','●','★','♥'],rounds:3,len:3,pass:.34,after:'The fish go wild for snacks!'},()=>say([['Ms. Reed','Wonderful teamwork, you two! Back to the bus, everyone.'],['Kai','Nobody noticed a thing. We are SO good at this.']],()=>next())))}
+ ]});
+
+// ---------------- CHAPTER 4: THE SLEEPOVER ----------------
+CHS.push({id:'c4',n:4,title:'The Sleepover',blurb:'Movies, a pillow fort, and ears that pop out at midnight.',music:'calm',step:'step_carpet',meters:false,
+ sky:{bg:0x221a2c,fog:0x221a2c,near:18,far:40,hemi:1.2,hc:0xffe0c0,sun:.3},
+ outro:'Milo still thinks the giant bunny-cat was a dream. Kai slept through all of it.',
+ build(){const wall=tmat('bedwall',2.2,{c:0xd8c8e0});ground('bedfloor',22,26,1.6,{r:.7});room(-11,-13,11,13,3.2,wall,cmat(0xe9e4da,.9));
+  // wall between living room (z>0) and kitchen/hall (z<0), two doorways
+  bx(7,3.2,.25,wall,-7.5,1.6,-1);bx(6,3.2,.25,wall,1,1.6,-1);bx(3,3.2,.25,wall,9.5,1.6,-1);
+  // bathroom at the end of the hall (x 6..11, z -13..-6)
+  bx(.25,3.2,5,wall,5.5,1.6,-10.5);bx(3.2,3.2,.25,wall,9.4,1.6,-6);sign('BATHROOM',7,2.6,-6.2,Math.PI,1.4,.35,'#fff','#334');
+  const lr=(x,z,f,o)=>prop(f,Object.assign({x,z},o));
+  lr(-6,10.5,'loungeSofa',{ry:Math.PI,size:1.0,col:[3.2,1.2]});lr(0,12.3,'cabinetTelevision',{ry:Math.PI,size:.8,col:[2.4,.7]});lr(0,12.4,'televisionModern',{y:.8,ry:Math.PI,size:1.0});
+  lr(-3,6,'rugRectangle',{size:5,axis:'xz'});lr(-3,7.5,'tableCoffee',{size:1.6,axis:'xz',col:[1.6,.9]});prop('cookie',{x:-3.3,y:.42,z:7.5,size:.15,axis:'xz'});prop('soda-can',{x:-2.6,y:.42,z:7.4,size:.2});
+  lr(-9.5,12,'lampSquareFloor',{size:1.7});lr(9.5,11.8,'bookcaseOpen',{ry:Math.PI,size:2.1,col:[1.3,.6]});lr(9,2,'coatRackStanding',{size:1.8});
+  CH.bags=[[-5,3.5],[-2.6,3.5],[-.2,3.5]];CH.bags.forEach(([x,z])=>prop('bedroll',{x,z,ry:Math.PI/2,size:2,axis:'xz'}));prop('pillowBlue',{x:-5,z:2.6,y:.15,size:.6,axis:'xz'});
+  // kitchen
+  lr(-10.3,-4,'kitchenFridge',{ry:Math.PI/2,size:2.1,col:[.9,.9]});lr(-10.3,-6,'kitchenCabinet',{ry:Math.PI/2,size:1,col:[.9,.9]});lr(-10.3,-7,'kitchenSink',{ry:Math.PI/2,size:1,col:[.9,.9]});
+  lr(-5,-8,'table',{size:1.6,axis:'xz',col:[1.6,1]});lr(-6,-8,'chair',{ry:Math.PI/2,size:1});lr(-4,-8,'chair',{ry:-Math.PI/2,size:1});
+  CH.tv=plight(0x7fb0ff,L10?6:10,8,0,1.6,11);CH.lamp=plight(0xffd7a0,10,12,-9.5,1.8,11.5);CH.fr=plight(0xcfe8ff,0,5,-9.6,1.4,-4);
+  CH.fort=new THREE.Group();CH.fort.visible=false;A_add(CH.fort);{const a=cmat(0xff8fb0,.9),b=cmat(0x8fd0ff,.9);const add=(w,h,d,m,x,y,z,r=0)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);q.rotation.z=r;CH.fort.add(q)};add(.5,1,2.6,a,-6.4,.5,5);add(.5,1,2.6,a,1.2,.5,5);add(7.8,.08,3,b,-2.6,1.05,5,.03)}
+  CH.kai=mkKai(-2.6,5.5,0);CH.milo=npc({x:-.2,z:5.5,tint:C10.milo,name:'Milo',tagCol:'#ffd08a'});
+ },
+ steps:[
+  ()=>{at(-5,6,Math.PI*.9);const k=CH.kai;put(k,-1.6,6.5);setForm(k,0);k.follow=false;k.face='P';put(CH.milo,0,6.2);CH.milo.face='P';CH.fort.visible=false;
+   say([['Milo','Movie marathon! But first… the ultimate PILLOW FORT.'],['Kai','I call the inside!']],null,faceOf(CH.milo));obj('Build the <b>pillow fort</b>.');
+   act(-2.6,6.5,2.6,'Build the pillow fort',()=>MG.order({title:'PILLOW FORT',text:'Milo\'s master plan, bottom to top:',show:['Cushions','Chairs','Blanket','Fairy lights'],choices:['Blanket','Cushions','Fairy lights','Pizza','Chairs','Teddy'],ask:'Stack it in the right order!',pass:.5,after:'A fort worthy of legends.'},()=>{CH.fort.visible=true;fxConfetti(V3(AX-2.6,0,5),30);say([['Milo','BEHOLD. Fort Awesome.'],['Kai','Okay, movie time… *yawn*']],()=>next())}))},
+  ()=>{fadeMsg('Later that night…');sky10({bg:0x0c0a18,fog:0x0c0a18,near:10,far:30,hemi:.45,hc:0x8090ff,sun:.08});CH.lamp.intensity=0;CH.tv.intensity=L10?3:5;CH.fort.visible=true;
+   const k=CH.kai;put(k,-2.6,3.6,0);setForm(k,0);k.follow=false;entPlay(k,'sit',9999);at(-5,4.2,Math.PI);CH.inBath=false;
+   setTimeout(()=>{if(!CH||CH.i!==1)return;startTF(PL,true);say([['You','…mmh? Why is my blanket so fluffy…'],['You','OH NO. My ears popped out in my sleep!'],['Milo','(yawn) …I need a glass of water…']],()=>{
+    obj('Milo is up! Sneak to the <b>bathroom</b> at the end of the hall (past the kitchen) to change back in private. Hide behind the sofa or under the table if he comes close.');$('meters').style.visibility='';$('susLbl').textContent='MILO NOTICED';
+    watcher(CH.milo,{path:[[-.2,4],[-3,0.3,1],[-7,-3,2.5],[-9.2,-4,3],[-3,-3,1],[1.5,0.5,1.5],[1.5,6,2]],range:6.5,fov:.5,rate:65,speed:1.1,cond:()=>PL.form===1&&!CH.inBath});
+    spot(-6,8.4,1.4,'Hide behind the sofa');spot(-5,-8,1.3,'Hide under the table');spot(9,2.6,1.2,'Hide behind the coats');
+    zone(8.3,-9.5,1.6,()=>{CH.inBath=true;obj('Safe in the bathroom. Press '+K('Z',GB('Y'))+' to change back.')},{marker:true})})},1400);
+   CH.onTF=toFur=>{if(!toFur&&!CH.inBath){toast('Changing makes a sparkly POOF. Not where Milo can see! Get to the bathroom.',1800);return false}if(toFur&&CH.i===1&&PL.form===0){toast('Stay human now!',900);return false}};
+   CH.tick=dt=>{CH.fr.intensity=CH.milo.g.position.x<-7&&CH.milo.g.position.z<-2?8:0;if(CH.inBath&&PL.form===0&&!PL.tf&&!CH.doneB){CH.doneB=true;$('meters').style.visibility='hidden';toast('Human again. Phew!',1400);setTimeout(()=>{CH.doneB=false;next()},900)}}},
+  ()=>{sky10({bg:0x0c0a18,fog:0x0c0a18,near:10,far:30,hemi:.5,hc:0x8090ff,sun:.08});setForm(PL,0);at(8.3,-8.5,0);const k=CH.kai;put(k,-2.6,3.6,0);entPlay(k,'sit',9999);
+   put(CH.milo,-3,-1.5);CH.milo.face='P';CH.onTF=toFur=>{if(toFur){toast('Nope! Stay human and go back to bed.',1400);return false}};
+   obj('Sneak back to your <b>sleeping bag</b>.');zone(-5,3.6,1.5,()=>{say([['Milo','Oh hey! You couldn\'t sleep either?'],['Milo','I thought I saw a giant bunny-cat in the hall. Must have been a dream.'],['You','Definitely a dream. Totally. Goodnight!'],['Kai','Mmh… what did I miss?'],['You','Nothing! Go back to sleep.']],()=>next(),faceOf(CH.milo))},{marker:true})}
+ ]});
+
+// ---------------- CHAPTER 5: THE TALENT SHOW ----------------
+CHS.push({id:'c5',n:5,title:'The Talent Show',blurb:'A magic act where the real magic is… you.',music:'banana',step:'step_wood',meters:false,
+ sky:{bg:0x120a14,fog:0x120a14,near:20,far:50,hemi:.9,hc:0xffd0e0,sun:.5},
+ outro:'The whole school thinks your transformation is the best magic trick ever. First place!',
+ build(){const W=tmat('velvet',1,{c:0xa02030});ground('stage',24,34,1.4,{c:0x8a6a52});room(-12,-17,12,17,6,tmat('brick',2,{c:0x8a7080}),cmat(0x101014,.9));
+  // stage + backstage: one raised floor (z < -3, height .9). A gap in the back curtain at x 4..6.5 leads backstage.
+  bx(24,.9,14,tmat('stage',1.2,{c:0xe0b890}),0,.45,-10,false);CH.stageY=.9;
+  bx(11,5,.2,W,-1.5,3.4,-11.1,true);bx(.5,5,.2,W,6.75,3.4,-11.1,true);bx(5,5,.2,W,9.5,3.4,-11.1,true);bx(5,5,.2,W,-9.5,3.4,-11.1,true);
+  bx(1.4,5,.2,W,-7.7,3.4,-3.2,true);bx(1.4,5,.2,W,7.7,3.4,-3.2,true);
+  sign('TALENT SHOW',0,5.4,-10.95,0,6,1.1,'#ffd24a','#5a0a1a','tonight!');
+  // seats
+  for(let r=0;r<4;r++)for(let c=-4;c<=4;c++){if(c===0)continue;bx(.8,.5,.7,cmat(0x7a1a28,.8),c*1.1,.25,2+r*2.2,false)}colAdd(-3.3,5.3,6,7.6).noBlock=true;colAdd(3.3,5.3,6,7.6).noBlock=true;
+  // backstage props
+  prop('coatRackStanding',{x:-9,y:.9,z:-15,size:1.8});prop('k_box',{x:9,y:.9,z:-15,size:.8,col:[.8,.8]});prop('k_chest',{x:-3,y:.9,z:-16,size:.7,axis:'xz',col:[1,.6]});prop('speaker',{x:-6.5,y:.9,z:-10,size:1});prop('speaker',{x:6.5,y:.9,z:-10,size:1});
+  CH.anim=()=>{const p=lp();GY=p.z<-3.05?.9:0;for(const e of CH.ents)e.root.position.y=e.root.position.z<-3.05?.9:0;for(const n of CH.npcs)n.g.position.y=n.g.position.z<-3.05?.9:0};CH.restore2=()=>{GY=0};
+  CH.spot=new THREE.SpotLight(0xfff0d0,L10?30:60,22,.35,.5,1.2);CH.spot.position.set(0,8,2);CH.spot.target.position.set(AX,0,-7);A_add(CH.spot);scene.add(CH.spot.target);CH.restore=()=>{scene.remove(CH.spot.target);GY=0};
+  plight(0xff7ab8,12,14,-6,4,-6);plight(0x7ab8ff,12,14,6,4,-6);
+  CH.kai=mkKai(-2,-14,0);CH.host=npc({x:-5,z:-5,ry:0,tint:0xd1b63a,sc:1.12,name:'Host'});
+  CH.aud=crowd([[-2.2,2.4,Math.PI],[2.2,2.4,Math.PI],[-3.3,4.6,Math.PI],[1.1,4.6,Math.PI],[-1.1,6.8,Math.PI],[3.3,6.8,Math.PI]],{liteCap:4});CH.aud.forEach(n=>{n.g.rotation.y=Math.PI;npcPlay(n,'sit',1e9)});
+ },
+ steps:[
+  ()=>{at(1.5,-12.4,0.15);const k=CH.kai;put(k,0,-14.2);setForm(k,0);k.follow=false;k.face='P';CH.n=0;
+   say([['Kai','Our magic act is NEXT! We need the top hat, the cape and the sparkle scarf.'],['Kai','They are somewhere backstage. Hurry!']],()=>{k.follow=true},faceOf(k));
+   const upd=()=>obj(`Find the props backstage: ${CH.n}/3`);upd();
+   pickup(-9,-12.3,{model:'snowman-hat',size:.4,y:1.7,onGet(){CH.n++;toast('Top hat ✓');upd();chk()}});pickup(9,-13.5,{col:0xff3355,y:1.7,onGet(){CH.n++;toast('Cape ✓');upd();chk()}});pickup(-3,-14.8,{col:0xb98cff,y:2.0,onGet(){CH.n++;toast('Sparkle scarf ✓');upd();chk()}});
+   const chk=()=>{if(CH.n>=3)setTimeout(()=>say([['Kai','Got everything! Okay… the big finish.'],['Kai','You "disappear" in the smoke and come back as DemonBunny. Everyone will think it is a costume trick!'],['You','This is either genius or a disaster.']],()=>next()),500)}},
+  ()=>{const k=CH.kai;k.follow=true;at(5.5,-12.5,0);put(k,4.5,-13);obj('Walk out to the <b>middle of the stage</b>.');
+   zone(0,-6,1.6,()=>{k.follow=false;k.goal=[-2.2,-6.5];next()},{marker:true,my:3})},
+  ()=>{const k=CH.kai;k.follow=false;put(k,-2.2,-6.5);k.face='P';at(0,-6,0);CH.aud.forEach(n=>n.face=null);
+   say([['Host','Give it up for… the Amazing Kai and their assistant!'],{do(){sfx9('applause',.5)},wait:.5},['Kai','For our first trick… follow the pattern of the magic lights!']],()=>MG.simon({title:'MAGIC LIGHTS',text:'Watch the magic lights…',icons:['★','♥','◆','●'],rounds:3,len:3,pass:.34,after:'The crowd goes "Ooooh!"'},()=>{
+    say([['Kai','And now… the GRAND TRANSFORMATION!']],()=>{obj('Press '+K('Z',GB('Y'))+' to transform in front of everyone!');CH.onTF=toFur=>{if(!toFur)return false};
+     CH.tick=()=>{if(PL.form===1&&!PL.tf&&!CH.cheered){CH.cheered=true;sfx9('applause',.9);sfx9('cheer',.7);fxConfetti(V3(AX,0,-6),80);CH.aud.forEach(n=>{n.heart.visible=true;npcPlay(n,'wave',2)});
+      say([['Host','WOW! Best costume trick EVER!'],['Kai','(whispering) They have NO idea.']],()=>{CH.cheered=false;next()})}}})}))},
+  ()=>{at(0,-6,0);setForm(PL,1);const k=CH.kai;put(k,-2.2,-6.5);k.face='P';obj('Collect your <b>trophy</b>!');CH.onTF=null;
+   pickup(0,-8.5,{y:2.2,col:0xffd24a,glow:0xffe080,onGet(){sfx9('applause',.7);say([['Host','And first place goes to… the Amazing Kai and DemonBunny!'],['You','I can\'t believe that worked.'],['Kai','Best. Trick. Ever.']],()=>next())}})}
+ ]});
+
+// ---------------- CHAPTER 6: SNOW DAY FESTIVAL ----------------
+CHS.push({id:'c6',n:6,title:'Snow Day Festival',blurb:'A snowman, a runaway hat and hot cocoa.',music:'winter',step:'step_snow',meters:false,
+ sky:{bg:0xcfdcea,fog:0xdfe8f2,near:18,far:60,hemi:1.8,hc:0xeef4ff,sun:1.3},
+ outro:'Your beanie is back where it belongs, and Kai has a secret to tell you… someday.',
+ build(){ground('snow',64,64,3,{r:.9});ground('cobble',22,22,2,{y:.012,c:0xdde4ee},0,0);bounds(-30,-30,30,30);
+  scatter(['tree-snow-a','tree_pineRoundA','tree_pineDefaultA'],L10?18:34,-29,-29,29,29,21,(x,z)=>Math.abs(x)<13&&Math.abs(z)<13,{size:5,col:1});
+  prop('tree-decorated-snow',{x:0,z:0,size:5.2,col:[1.6,1.6]});for(let i=0;i<8;i++){const a=i/8*6.28;prop('lantern',{x:Math.cos(a)*9.5,z:Math.sin(a)*9.5,size:1.4})}
+  const stall=(x,z,ry,txt,col)=>{bx(3,1.1,1.2,cmat(0x8a5a3a,.8),x,.55,z,true,ry);const rf=new THREE.Mesh(new THREE.BoxGeometry(3.4,.15,1.8),cmat(col,.6));rf.position.set(x,2.5,z);rf.rotation.y=ry;A_add(rf);for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.1,1.4,.1),cmat(0xeeeeee));p.position.set(x+Math.cos(ry)*s*1.4,1.8,z-Math.sin(ry)*s*1.4);A_add(p)}sign(txt,x,3,z,ry,2.6,.5,'#fff','#a02030')};
+  stall(8,-11,0,'HOT COCOA',0xd93d4a);stall(-8,-11,0,'SLEDS',0x3a7ad9);stall(11,7,-Math.PI/2,'COOKIES',0x3ac47d);
+  prop('cup-coffee',{x:7.5,y:1.1,z:-11,size:.25});prop('cup-coffee',{x:8.4,y:1.1,z:-11,size:.25});prop('sled',{x:-8,y:1.1,z:-11,size:1.2,axis:'xz'});prop('cookie',{x:11,y:1.1,z:7,size:.25,axis:'xz'});
+  for(const [x,z] of [[-5,6],[5,6],[-12,-3]])prop('present-a-cube',{x,z,size:.6,col:[.6,.6]});prop('reindeer',{x:-11,z:6,ry:.8,size:1.6,col:[1.2,1.2]});for(const [x,z] of [[15,-15],[-17,12],[18,14]])prop('snow-pile',{x,z,size:1,axis:'xz'});
+  sign('WINTER FESTIVAL',0,3.2,14,Math.PI,4,.9,'#1c3a66','#ffffff','snow day!');
+  // falling snow (follows you)
+  const N=L10?140:450,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*10;pos[i*3+2]=(Math.random()-.5)*30}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));CH.snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.09,map:dotTex,transparent:true,depthWrite:false}));CH.snow.frustumCulled=false;A_add(CH.snow);
+  CH.kai=mkKai(2,12,0);CH.kids=crowd([[-6,-4,0],[6,3,2],[-3,9,1],[9,-6,3]]);CH.kids.forEach((n,i)=>watcher(n,{path:[[n.g.position.x,n.g.position.z],[-n.g.position.x*.8,n.g.position.z*.6,2],[n.g.position.x*.5,-n.g.position.z,2]],range:0,speed:1.1}));
+  CH.snowT=0;CH.anim=dt=>{const a=CH.snow.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*(1.1+(i%5)*.12);if(y<0)y=10;a.setY(i,y)}a.needsUpdate=true;CH.snow.position.set(P.pos.x-AX,0,P.pos.z)};
+ },
+ steps:[
+  ()=>{at(0,17,0);P.hood=true;const k=CH.kai;put(k,1.8,15.5);setForm(k,0);k.follow=true;CH.n=0;CH.man=null;
+   say([['Kai','SNOW DAY! No school!'],['Kai','Let\'s build the biggest snowman at the festival.'],['You','Need three snowballs, a carrot and a hat.']]);
+   const upd=()=>obj(`Build a snowman: find 3 snowballs, a carrot and a hat (${CH.n}/5), then bring them to the <b>snowman spot</b>.`);upd();
+   [[-14,-6],[13,-2],[-4,-18]].forEach(([x,z])=>pickup(x,z,{col:0xffffff,glow:0xcfe8ff,onGet(){CH.n++;upd();chk()}}));
+   pickup(10,-12.5,{model:'carrot',size:.4,y:1.1,onGet(){CH.n++;upd();chk()}});pickup(-16,14,{model:'snowman-hat',size:.35,onGet(){CH.n++;upd();chk()}});
+   const chk=()=>{if(CH.n>=5){obj('Bring everything to the <b>snowman spot</b> by the big tree.');zone(-4,-3,1.8,()=>{prop('snowman',{x:-4,z:-4,size:1.9,col:[1,1]});fxConfetti(V3(AX-4,0,-4),40);sfx9('confirm',.7);say([['Kai','He is PERFECT. I\'m naming him Sir Chilly.']],()=>next())},{marker:true})}};
+   },
+  ()=>{at(-3,-1,Math.PI*.2);P.hood=true;const k=CH.kai;put(k,-2,0);k.follow=true;
+   say([['You','Whoa, that wind—'],{do(){P.hood=false;sfx('tf');toast('WHOOSH! Your beanie blew away!',1800)},wait:1.2},['You','My hat! My ears are gonna pop in this cold!'],['Kai','It went that way! Catch it!']],()=>{
+    CH.urgeRate=5;CH.urgeMsg='Your ears popped out! A kid yells: "Cool earmuffs!"';CH.onPop=()=>{toast('"Cool earmuffs!" Phew, they think it\'s a costume.',2400)};
+    obj('Catch your flying <b>beanie</b> before your ears pop out!');
+    const hat=pickup(4,-6,{model:'snowman-hat',size:.35,y:1.6,r:1.3,onGet(){CH.urgeRate=0;urge=0;P.hood=true;if(PL.form===1)startTF(PL,false);say([['You','Got it! Ears secured.'],['Kai','That was the funniest chase I have ever seen.']],()=>next())}});
+    CH.hat={pk:hat,t:0,way:[[4,-6],[14,-14],[20,2],[10,16],[-8,18],[-18,4],[-10,-12]],wi:0};
+    CH.tick=(dt,t)=>{const h=CH.hat;if(!h.pk.on)return;const p=lp();const tgt=h.way[h.wi];const dx=tgt[0]-h.pk.x,dz=tgt[1]-h.pk.z,d=Math.hypot(dx,dz);
+     if(d<.3){if(Math.hypot(p.x-h.pk.x,p.z-h.pk.z)<5)h.wi=(h.wi+1)%h.way.length}else{const sp=Math.hypot(p.x-h.pk.x,p.z-h.pk.z)<5?3.4:1.2;h.pk.x+=dx/d*sp*dt;h.pk.z+=dz/d*sp*dt}h.pk.g.position.x=h.pk.x;h.pk.g.position.z=h.pk.z}})},
+  ()=>{at(6,-8,Math.PI);P.hood=true;setForm(PL,0);const k=CH.kai;put(k,7.5,-8.5);k.follow=true;obj('Catch snowflakes with Kai on the plaza.');
+   act(0,-6,2.6,'Catch snowflakes',()=>MG.catch({title:'SNOWFLAKE CATCH',text:'Catch the snowflakes ✻, not the slush ●',good:'✻',bad:'●',goal:9,time:24,pass:.5,after:'Your tongue is freezing. Worth it.'},()=>{
+    obj('Get <b>hot cocoa</b> at the stall.');act(8,-9.6,2,'Get hot cocoa',()=>{sfx9('confirm',.6);say([['Kai','Hey… do you ever wonder WHY this happens to us?'],['You','Pretty much every day.'],['Kai','My grandma saw something, a year ago. A falling star.'],['Kai','I\'ll tell you the whole story someday. Promise.'],['You','I\'ll hold you to that.']],()=>next())})}))}
+ ]});
+
+
+// =====================================================================
+// ---------- v1.0 CHAPTERS 7-11 ----------
+// =====================================================================
+// ---------------- CHAPTER 7: SAY CHEESE! (the kid with the camera) ----------------
+function jordanExtra(n){if(!n.g)return;const cam=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.22,.14,.1),cmat(0x222222,.4,.3));cam.add(b);const l=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.08,12),cmat(0x5a6a8a,.2,.6));l.rotation.x=Math.PI/2;l.position.z=.08;cam.add(l);cam.position.set(0,1.25,.34);n.g.add(cam);n.cam=cam}
+CHS.push({id:'c7',n:7,title:'Say Cheese!',blurb:'Jordan from photo club wants a picture of the "school cat-monster".',music:'town',step:'step_conc',meters:true,
+ sky:{bg:0xa8cdf0,fog:0xc8dcf0,near:26,far:70,hemi:1.6,sun:2.1},
+ outro:'Jordan only got a blurry photo… and gained two new friends. Welcome to the secret club.',
+ build(){// courtyard z 0..22, library z -22..0 (door gap at x -1.5..1.5)
+  ground('pavers',30,24,2,{},0,11);ground('marble',30,22,1.8,{r:.4},0,-11);bounds(-15,-22,15,22,5,tmat('brick',2.2,{c:0xc8a090}));
+  bx(13.5,5,.3,tmat('plaster',2,{c:0xe8dcc8}),-8.25,2.5,0);bx(13.5,5,.3,tmat('plaster',2,{c:0xe8dcc8}),8.25,2.5,0);sign('LIBRARY',0,4.1,.2,Math.PI,2.6,.6,'#2a3a5a','#ffd24a');
+  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(30,22),cmat(0xe8e4dc,.9));ceil.rotation.x=Math.PI/2;ceil.position.set(0,5,-11);A_add(ceil);
+  for(const [x,z] of [[-10,-6],[-10,-12],[-10,-18],[-4,-9],[-4,-15],[4,-9],[4,-15],[10,-6],[10,-12],[10,-18]])prop('bookcaseClosedWide',{x,z,ry:Math.PI/2,size:2.4,col:[.7,2.4]});
+  for(const [x,z] of [[0,-6],[0,-19]])prop('table',{x,z,size:2,axis:'xz',col:[2,1.2]});
+  for(const [x,z] of [[-6,-3],[6,-3],[-6,-20],[6,-20]])prop('lampSquareFloor',{x,z,size:1.7});
+  plight(0xffe8c0,L10?10:16,16,0,4.2,-6);plight(0xffe8c0,L10?10:16,16,0,4.2,-17);
+  // courtyard
+  scatter(['tree_oak','tree_default'],6,-13,3,13,21,31,(x,z)=>Math.abs(x)<4||(x>6&&z>15),{size:4.6,col:1});
+  for(const [x,z] of [[-8,8],[-11,15],[8,6],[11,12],[-4,18],[3,13]])prop('plant_bushLarge',{x,z,size:1.5});
+  for(const [x,z,r] of [[-6,12,0],[6,17,Math.PI]])prop('k_bench',{x,z,ry:r,size:1.6,axis:'xz',col:[1.6,.5]});
+  // bike racks
+  for(let i=0;i<4;i++)bx(.08,.8,1,cmat(0x7a8a9a,.4,.7),9+i*.9,.4,19,false);bx(3.6,.08,.08,cmat(0x7a8a9a,.4,.7),10.35,.8,19,false);colAdd(10.35,19,3.6,1).noBlock=true;sign('BIKE RACKS',10.3,2.2,21.7,Math.PI,2,.45,'#2a5a3a','#fff');
+  CH.kai=mkKai(8,19,0);CH.jor=npc({x:0,z:-12,tint:C10.jordan,name:'Jordan',tagCol:'#d8b0ff',extra:jordanExtra});
+  CH.pc=[npc({x:-6,z:10,tint:0x4ad9d0,name:'Photo club'}),npc({x:6,z:10,tint:0xd1b63a,name:'Photo club'})];
+  CH.anim=()=>{if(CH.jor.cam&&!CH.jor.cam.parent)CH.jor.g.add(CH.jor.cam)};
+ },
+ steps:[
+  ()=>{at(-11,20,Math.PI*.75);setForm(PL,1);const k=CH.kai;put(k,-9.5,19.5);setForm(k,0);k.follow=false;k.face='P';CH.noTF='Still too jittery to change back. Stay out of sight!';
+   CH.pc.forEach(n=>put(n,-30,-30));put(CH.jor,0,-12);
+   say([['Kai','Bad news. Jordan from photo club is hunting the "school cat-monster". He has his camera.'],['You','And I\'m stuck like this until my ears calm down!'],['Kai','Your backpack is still in the library. Sneak in, grab it, and meet me at the bike racks.'],['Kai','Bushes, benches, bookshelves… stay behind stuff!']],()=>{k.goal=[9,19.5];k.face=null},faceOf(k));
+   obj('Sneak into the <b>library</b> (the door in the middle).');$('susLbl').textContent='JORDAN\'S CAMERA';
+   watcher(CH.pc[0],{path:[[-7,11],[-2,6,1.5],[5,8,1.5],[-1,15,1.5]],range:8,fov:.5,rate:60,speed:1.3});put(CH.pc[0],-7,11);
+   for(const [x,z] of [[-8,8],[-11,15],[8,6],[11,12],[-4,18],[3,13]])spot(x,z,1.4,'Hide in the bush');
+   zone(0,-1.2,1.6,()=>next(),{marker:true})},
+  ()=>{at(0,-1.5,0);setForm(PL,1);CH.noTF='Still too jittery to change back. Stay out of sight!';CH.pc.forEach(n=>put(n,-30,-30));CH.kai.root.position.set(9,0,19.5);
+   obj('Find your <b>backpack</b> without Jordan\'s camera seeing you. Bookshelves block his view.');
+   watcher(CH.jor,{path:[[-7,-4],[-7,-21,1.5],[7,-21,1.5],[7,-4,1.5],[0,-12,2]],range:8.5,fov:.5,rate:70,speed:1.25});
+   spot(0,-6,1.5,'Hide under the table');spot(0,-19,1.5,'Hide under the table');
+   pickup(12.6,-20,{model:'models/backpack.glb',size:.55,y:.5,onGet(){toast('Backpack ✓',1200);setTimeout(next,600)}})},
+  ()=>{at(12,-19,2.6);setForm(PL,1);CH.noTF='Still too jittery to change back!';put(CH.jor,-6,-10);obj('Get back out and meet Kai at the <b>bike racks</b> (north-east corner).');
+   watcher(CH.jor,{path:[[-6,-10],[6,-10,2],[6,-18,2],[-6,-18,2]],range:8,fov:.5,rate:70,speed:1.2});
+   watcher(CH.pc[0],{path:[[-5,6],[5,6,1.5],[5,14,1.5],[-5,14,1.5]],range:8,fov:.5,rate:60,speed:1.35});watcher(CH.pc[1],{path:[[9,9],[2,17,1.5],[-9,11,1.5]],range:7.5,fov:.5,rate:60,speed:1.2});
+   for(const [x,z] of [[-8,8],[-11,15],[8,6],[11,12],[-4,18],[3,13]])spot(x,z,1.4,'Hide in the bush');
+   zone(9.5,17.8,1.6,()=>next(),{marker:true})},
+  ()=>{at(9.5,17,0);setForm(PL,1);const k=CH.kai;put(k,11,18.5);k.face='P';put(CH.jor,9.5,12);CH.jor.face='P';CH.pc.forEach(n=>put(n,-30,-30));
+   say([['Kai','You made it! Let\'s go before—'],['Jordan','AHA! Gotcha! Say chee—']],()=>MG.timing({title:'DODGE THE FLASH',text:'Duck when the flash marker is in the green!',rounds:3,w:.24,spd:1.2,label:'DUCK!',pass:0,after:'FLASH! …but you ducked.'},()=>{sfx9('shutter',.9);flash(.9);
+    say([['Jordan','Aw, man. It\'s just a blur.'],['Jordan','…Wait. You ARE the cat-monster? That\'s actually really cool.'],['You','Please don\'t post it. Please.'],['Jordan','I won\'t. Promise. Honestly I just wanted to know I wasn\'t imagining it.'],['Kai','So… secret club?'],['Jordan','Secret club.']],()=>next(),faceOf(CH.jor))}),faceOf(CH.jor))}
+ ]});
+
+// ---------------- CHAPTER 8: KAI'S STORY (you play as Kai, one year ago) ----------------
+function grandma(x,z){const g=mom.clone(true);g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();const h=o.material.color.getHex();if(h===0x5a3622)o.material.color.setHex(0xd8d8d8);else if(h===0x5a7fb5)o.material.color.setHex(0x6aa86a)}});g.position.set(x,0,z);g.visible=true;A_add(g);
+ const tag=nameTag('GRANDMA','#ffd8a8');tag.position.y=2.35;g.add(tag);return {g,o:{},face:null,goal:null,speed:1,name:'Grandma',bang:new THREE.Object3D(),heart:new THREE.Object3D(),build:()=>true,rig:{boneList:[],mixer:{update(){}}}}}
+CHS.push({id:'c8',n:8,title:"Kai's Story",blurb:'One year ago, in Grandma\'s garden, a star fell. Play as Kai.',music:'calm',step:'step_grass',amb:'birds',meters:false,
+ sky:{bg:0xf0a070,fog:0xe8b090,near:24,far:60,hemi:1.4,hc:0xffd0a0,hg:0x4a3030,sun:1.6,sc:0xffb070},
+ outro:'And one year later, Kai met someone at school with the exact same secret…',
+ build(){CH.amb='birds';ground('grass',44,44,3,{c:0xd8f0b8});bounds(-16,-16,16,16);for(let x=-15;x<=15;x+=3){prop('fence_simple',{x,z:-15.8,size:1.1,axis:'xz'});prop('fence_simple',{x,z:15.8,size:1.1,axis:'xz'})}
+  for(let z=-15;z<=15;z+=3){prop('fence_simple',{x:-15.8,z,ry:Math.PI/2,size:1.1,axis:'xz'});prop('fence_simple',{x:15.8,z,ry:Math.PI/2,size:1.1,axis:'xz'})}
+  // house back wall + porch
+  bx(18,5,.4,tmat('brick',2,{c:0xe0b0a0}),0,2.5,15.5);bx(6,.3,3,tmat('wood',1.2,{c:0xd9c2a6}),0,.15,13.6,false);for(const x of[-2.8,2.8])bx(.2,2.6,.2,cmat(0xf0ece0),x,1.3,12.3,false);bx(6.2,.15,3.2,cmat(0x7a4a3a),0,2.65,13.6,false);
+  bx(1.4,2.2,.1,cmat(0x7a4a2a),0,1.1,15.28,false);for(const x of[-5,5])bx(1.6,1.2,.1,cmat(0xbfe0ff,.1,.2,0x304050),x,2.4,15.28,false);
+  // veggie garden rows
+  for(let r=0;r<4;r++){ground('dirt',9,1.3,1.5,{y:.012,c:0x9a7050},-6,2-r*2.4)}
+  const V=[['carrot',-9,2],['pumpkin',-5,2],['cabbage',-2,-.4],['tomato',-8,-.4],['corn',-4,-2.8],['carrot',-9,-5.2],['pumpkin',-3,-5.2],['cabbage',-6,-2.8]];V.forEach(([m,x,z])=>prop(m,{x,z,size:m==='corn'?.9:.45}));
+  // shed + tree at the back
+  bx(4,3,3,tmat('wood',1.2,{c:0xb08060}),9,1.5,-10);const rf=new THREE.Mesh(new THREE.ConeGeometry(3.2,1.4,4),cmat(0x8a3a2a));rf.position.set(9,3.7,-10);rf.rotation.y=Math.PI/4;A_add(rf);
+  prop('tree_oak',{x:11,z:-13.5,size:6,col:[1,1]});prop('tree_default',{x:-12,z:-12,size:5.5,col:[1,1]});prop('tree_fat',{x:12,z:8,size:5,col:[1,1]});
+  for(const [x,z] of [[4,10],[-4,10],[13,2],[-13,6]])prop('plant_bushLarge',{x,z,size:1.3});for(let i=0;i<14;i++)prop(['flower_redA','flower_yellowA','flower_purpleA'][i%3],{x:-14+i*2.1,z:13,size:.45});
+  CH.gran=grandma(-2,9);
+  // the glowing star-stone (hidden until the star falls)
+  CH.stone=new THREE.Mesh(new THREE.DodecahedronGeometry(.28,0),new THREE.MeshStandardMaterial({color:0x9fd0ff,emissive:0x3a7ad9,emissiveIntensity:1.5,roughness:.3}));CH.stone.position.set(12.2,.3,-9.5);CH.stone.visible=false;A_add(CH.stone);
+  CH.stoneL=plight(0x7ab8ff,0,8,12.2,1,-9.5);
+  // player is Kai: a Kai rig follows the camera
+  CH.avatar=ent({name:'',x:0,z:0,humTint:0x2fd15a,furTint:0x3d7dff,color:0x4fa8ff});CH.avatar.tag&&CH.avatar.root.remove(CH.avatar.tag);CH.ents.splice(CH.ents.indexOf(CH.avatar),1);
+  CH.restore=()=>{charRoot.visible=true};
+  CH.anim=(dt,t)=>{if(CH.stone.visible){CH.stone.rotation.y+=dt;CH.stone.position.y=.35+Math.sin(t*2)*.06;CH.stoneL.intensity=(L10?6:10)+Math.sin(t*3)*3}if(CH.star){const s=CH.star;s.t+=dt;const k=Math.min(1,s.t/1.6);s.m.position.set(-30+42*k,26-25*k,-40+30*k);s.m.material.opacity=1-Math.max(0,k-.9)*10;if(k>=1){CH.area.remove(s.m);CH.star=null;CH.stone.visible=true;flash(.5);sfx9('pop_big',.8)}}};
+  $('dayHud').textContent='CHAPTER 8 · ONE YEAR AGO';
+ },
+ steps:[
+  ()=>{fadeMsg('One year ago…');at(2,4.5,Math.PI*.85);const av=CH.avatar;setForm(av,0);CH.n=0;CH.gran.g.position.set(-2,0,9.5);
+   say([['Grandma','Kai, sweetie! Help me pick some veggies for supper?'],['Kai','Sure, Grandma!']],null,()=>({x:AX-2,z:9.5}));
+   const upd=()=>obj(`You are <b>Kai</b>. Pick veggies for Grandma: ${CH.n}/5`);upd();
+   [[-9,2,'carrot'],[-5,2,'pumpkin'],[-2,-.4,'cabbage'],[-8,-.4,'tomato'],[-4,-2.8,'corn']].forEach(([x,z,m])=>pickup(x+.6,z,{model:m,size:.35,y:.7,onGet(){CH.n++;upd();if(CH.n>=5)setTimeout(()=>say([['Grandma','What a helper! Supper will be delicious.']],()=>next()),400)}}))},
+  ()=>{at(-3,6,Math.PI*.8);setForm(CH.avatar,0);CH.gran.g.position.set(-2,0,9.5);CH.stone.visible=false;
+   const m=new THREE.Sprite(new THREE.SpriteMaterial({map:fx9t('star'),color:0xbfe0ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.scale.set(3,3,1);A_add(m);CH.star={m,t:0};
+   say([['Grandma','Oh! Kai, look! A shooting star! Make a wish!'],['Kai','Whoa… it came down right behind the shed!']],()=>{obj('Check out the <b>glow behind the shed</b>.');
+    act(11.6,-9,1.8,'Touch the glowing stone',()=>{say([['Kai','It\'s warm… and it\'s humming?'],{do(){flash(1);sfx('tf');avatarTF()},wait:2.8},['Kai','WHAT?! My hands are PAWS! I have a TAIL!']],()=>next())},{cond:()=>CH.stone.visible})})},
+  ()=>{at(11,-8,0);CH.calm=false;const av=CH.avatar;if(av.form!==1&&!av.tf)setForm(av,1);CH.onTF=toFur=>{if(!CH.calm){toast('Too panicky! Calm down first.',1400);return false}};
+   say([['Kai','Okay. Don\'t panic. DON\'T PANIC.']],()=>MG.timing({title:'CALM DOWN',text:'Breathe slowly. Press when the marker is in the green.',rounds:4,w:.26,spd:.75,label:'BREATHE',pass:.5,after:'Your heartbeat slows down…'},()=>{CH.calm=true;obj('Now try changing back: press '+K('Z',GB('Y'))+'.');toast('Think of something calm…',1600)}));
+   CH.afterTF=f=>{if(f===0)say([['Kai','…I\'m me again. Phew.'],['Kai','But it\'s still in there. I can feel it.']],()=>next())}},
+  ()=>{at(9,-6,Math.PI);setForm(CH.avatar,0);CH.onTF=()=>{toast('Not now. Grandma is waiting!',1200);return false};CH.stone.visible=false;obj('Go back to <b>Grandma</b> on the porch.');
+   zone(-2,8,2,()=>say([['Grandma','Kai? You look like you\'ve seen a ghost.'],['Kai','Grandma… if I told you something really weird, would you still love me?'],['Grandma','Sweetie, nothing in the whole world could change that.'],['Kai','…Maybe I\'ll tell you someday.'],['Grandma','Whenever you\'re ready. Now come on, supper!']],()=>next(),()=>({x:AX-2,z:9.5})),{marker:true})}
+ ]});
+
+// ---------------- CHAPTER 9: WHERE IT COMES FROM ----------------
+CHS.push({id:'c9',n:9,title:'Where It Comes From',blurb:'A cozy mystery at the old town library.',music:'mystery',step:'step_carpet',meters:false,
+ sky:{bg:0x2a1e18,fog:0x2a1e18,near:18,far:44,hemi:1.1,hc:0xffe0b0,hg:0x302018,sun:.4},
+ outro:'The Starfall stones find kids with big, kind hearts. It was never a curse. It\'s a gift.',
+ build(){ground('marble',28,32,1.8,{c:0xf0e0c8,r:.5});room(-14,-16,14,16,5.5,tmat('plaster',2,{c:0xd8c0a0}),cmat(0x3a2a20,.9));ground(null,6,26,1,{c:0x7a2a2a,y:.012},0,0);
+  for(const [x,z] of [[-10,-10],[-10,-4],[-10,2],[-10,8],[10,-10],[10,-4],[10,2],[10,8]])prop('bookcaseClosedWide',{x,z,ry:x<0?Math.PI/2:-Math.PI/2,size:2.6,col:[.7,2.6]});
+  for(const [x,z] of [[-5,-3],[5,-3],[-5,5],[5,5]]){prop('table',{x,z,size:2,axis:'xz',col:[2,1.2]});prop('models/lampSquareTable.glb',{x:x+.6,y:.78,z,size:.5})}
+  for(const [x,z] of [[-5,11],[5,11]])prop('k_bookcaseOpen',{x,z,ry:Math.PI,size:2.2,col:[1.4,.6]});
+  // archive room at the back (z < -11) behind a wall with a door
+  bx(11,5.5,.3,tmat('plaster',2,{c:0xc8b090}),-8.5,2.75,-11);bx(11,5.5,.3,tmat('plaster',2,{c:0xc8b090}),8.5,2.75,-11);sign('ARCHIVE',0,3.6,-10.8,0,2,.5,'#3a2a20','#ffd24a');
+  CH.chest=prop('k_chest',{x:0,z:-14.5,size:.9,axis:'xz',col:[1.2,.8]});
+  // star map on the wall
+  sign('STAR MAP · 1977',-13.8,2.6,-6,Math.PI/2,3,1.6,'#0a1030','#bfe0ff','the Starfall');
+  for(const [x,z] of [[-8,-13],[8,-13]])plight(0xffc080,8,10,x,3,z);for(const [x,z] of [[-5,-3],[5,5],[0,10]])plight(0xffd8a0,L10?8:12,12,x,3.5,z);
+  CH.kai=mkKai(1.5,12,0);CH.row=ent({name:'Mr. Rowan',x:0,z:8,humTint:0x8a8aa0,humAmt:.8,sc:1.12,furTint:0xb8b8c8,furAmt:.95,fsc:1.08,color:0xc8c8ff,tagCol:'#e0e0ff'});
+  CH.anim=()=>{};
+ },
+ steps:[
+  ()=>{at(0,14,0);const k=CH.kai;put(k,1.5,13);setForm(k,0);k.follow=true;setForm(CH.row,0);put(CH.row,-3,9);CH.row.face='P';CH.n=0;
+   say([['Kai','Grandma said the old library has star maps from the LAST time a star fell here.'],['Mr. Rowan','Looking for something, you two? Shh, whisper please.'],['You','Um… homework! About… stars.'],['Mr. Rowan','Hm. Then you might like the old journal. Its pages got scattered. Bring them to me?']],null,faceOf(CH.row));
+   const upd=()=>obj(`Find the 3 lost <b>journal pages</b>: ${CH.n}/3`);upd();
+   const T=['"Summer 1977. A star fell in my backyard. It left a warm blue stone."','"The stone chose me. Now I have ears and a tail when I feel things strongly!"','"When I\'m calm, I\'m in charge. The map shows where the stones sleep."'];
+   [[-12.5,-1],[12.5,5],[-5,-3]].forEach(([x,z],i)=>pickup(x,z,{col:0xfff6e0,glow:0xffe8b0,y:1.1,onGet(){CH.n++;sfx9('book',.7);toast('<b>Journal page:</b> '+T[i],3600);upd();if(CH.n>=3)setTimeout(()=>say([['Kai','That\'s… exactly what happened to me.'],['You','And me. The star map! Let\'s figure it out.']],()=>next()),1200)}}))},
+  ()=>{CH.kai.follow=true;at(-11,-6,-Math.PI/2);obj('Solve the <b>star map</b> puzzle.');
+   act(-12.6,-6,2.2,'Study the star map',()=>MG.order({title:'STAR MAP',text:'The journal says the stars light up in this order:',show:['Moon','North Star','Comet','Sun'],choices:['Sun','Cloud','Comet','Moon','Planet','North Star'],ask:'Light the stars in the right order!',pass:.5,after:'Click! Something unlocks in the archive.'},()=>{obj('Open the old chest in the <b>archive</b>.');
+    act(0,-13.4,1.8,'Open the chest',()=>say([['You','A blue stone… just like Kai\'s! And an old photo…'],['Kai','That\'s a kid with CAT EARS. In 1977!'],['Kai','Wait… the name on the back says… Rowan?']],()=>next()))}))},
+  ()=>{const k=CH.kai;k.follow=false;put(k,1.6,-12.5);k.face='P';at(-.5,-12.2,0);put(CH.row,0,-9.2);CH.row.face='P';setForm(CH.row,0);
+   say([['Mr. Rowan','So. You found it.'],{do(){entTF(CH.row,true)},wait:2.8},['You','Mr. Rowan! You\'re… like us!'],['Mr. Rowan','Fifty years ago a star fell in my backyard, too. The Starfall stones find kids with big, kind hearts.'],['Mr. Rowan','The change follows your feelings. Scared, excited, nervous… poof. But when you\'re calm, YOU are in charge.'],['Kai','So it\'s not a curse?'],['Mr. Rowan','It\'s a gift. And you are never the only one. Let me show you how to breathe with it.']],()=>MG.timing({title:'BREATHING PRACTICE',text:'Slow and steady. Press in the green.',rounds:4,w:.3,spd:.7,label:'BREATHE',pass:.5,after:'You feel… in charge.'},()=>{
+    CH.f={did:{1:0,0:0}};obj('Practice: change on purpose (press '+K('Z',GB('Y'))+'), then change back.');CH.tick=()=>{if(!PL.tf){if(PL.form===1)CH.f.did[1]=1;if(CH.f.did[1]&&PL.form===0&&!CH.f.ok){CH.f.ok=true;say([['Mr. Rowan','Perfect. See? You\'re the boss of your ears now.']],()=>next())}}}}),faceOf(CH.row))},
+  ()=>{const k=CH.kai;put(k,1.6,-12.5);at(-.5,-12.2,0);setForm(PL,0);put(CH.row,0,-9.2);setForm(CH.row,1);CH.row.face='P';
+   say([['Mr. Rowan','Come visit anytime. And maybe… share your secret with someone you trust. It gets lighter when you do.'],['You','I think I know who.'],['Kai','Whenever you\'re ready. I\'ve got your back.']],()=>next(),faceOf(CH.row))}
+ ]});
+
+// ---------------- CHAPTER 10: SUMMER CAMP ----------------
+CHS.push({id:'c10',n:10,title:'Summer Camp',blurb:'Tents, canoes, marshmallows… and a campfire confession.',music:'town',step:'step_grass',amb:'birds',meters:false,
+ sky:{bg:0x8fd0ff,fog:0xb8e0ff,near:30,far:90,hemi:1.7,sun:2.3},
+ outro:'Milo and Jordan know now. They think it\'s the coolest thing ever. Best. Summer. Ever.',
+ build(){CH.amb='birds';ground('grass',70,70,3,{c:0xd0eab8});ground('sand',60,8,2,{y:.012},0,-22);waterPlane(70,16,0,-33,0x2f86c8);colAdd(0,-31,70,12).noBlock=true;bounds(-30,-30,30,30);
+  scatter(['tree_pineRoundA','tree_pineDefaultA','tree_oak'],L10?18:34,-29,-17,29,29,41,(x,z)=>Math.hypot(x,z)<11||(Math.abs(x)<3)||Math.hypot(x+12,z-8)<6,{size:6,col:1});
+  // dock + canoes
+  bx(2.4,.2,8,tmat('wood',1.2,{c:0xd9c2a6}),6,.3,-27,false);prop('canoe',{x:9,y:.05,z:-26,ry:.2,size:4,axis:'xz'});prop('canoe',{x:3,y:.05,z:-27,ry:-.1,size:4,axis:'xz'});
+  // campfire ring
+  prop('campfire_stones',{x:0,z:0,size:1.6,axis:'xz',col:[1.4,1.4]});for(let i=0;i<5;i++){const a=i/5*6.28;prop('log',{x:Math.cos(a)*3,z:Math.sin(a)*3,ry:-a,size:1.8,axis:'xz'})}
+  CH.fire=plight(0xff8a3a,0,12,0,1,0);
+  // tents
+  for(const [x,z,r] of [[-8,6,.4],[8,7,-.5],[-3,11,0]])prop('tent_detailedOpen',{x,z,ry:r,size:2.4,col:[2.6,2.6]});
+  CH.tentSpot=[-12,8];sign('CAMP STARFALL',0,2.4,14,Math.PI,3.2,.8,'#3a5a2a','#ffe8a0','est. 1977');prop('signpost',{x:2.5,z:13.5,size:2});
+  for(const [x,z] of [[-14,-4],[14,-2]])prop('log_stack',{x,z,size:1.2,col:[1.4,1]});
+  CH.kai=mkKai(2,10,0);CH.milo=npc({x:-2,z:8,tint:C10.milo,name:'Milo',tagCol:'#ffd08a'});CH.jor=npc({x:3,z:6,tint:C10.jordan,name:'Jordan',tagCol:'#d8b0ff',extra:jordanExtra});CH.coach=npc({x:0,z:12,tint:0xd9573d,sc:1.15,name:'Coach Dee'});
+  CH.fl=[];CH.anim=(dt,t)=>{if(CH.night){CH.fire.intensity=(L10?14:22)+Math.sin(t*9)*3+Math.sin(t*23)*2;if(!L10&&Math.random()<dt*14)fx9('glow',V3(AX+(Math.random()-.5)*.6,.5+Math.random()*.4,(Math.random()-.5)*.6),{col:0xff8a2a,s:.5,life:.7,v:V3(0,1.2,0),op:.7})}
+   for(const f of CH.fl)if(f.on){f.x+=Math.sin(t*.7+f.s)*dt*.8;f.z+=Math.cos(t*.5+f.s)*dt*.8;f.g.position.x=f.x;f.g.position.z=f.z}};
+  CH.restore=()=>{s9loop('fire',false)};
+ },
+ steps:[
+  ()=>{at(0,16,0);const k=CH.kai;put(k,2,14);setForm(k,0);k.follow=true;CH.n=0;put(CH.coach,0,12.5);CH.coach.face='P';
+   say([['Coach Dee','Welcome to Camp Starfall, campers! First job: set up your tent.'],['Coach Dee','The tent poles got scattered around camp. Find all four!']],null,faceOf(CH.coach));
+   const upd=()=>obj(`Find 4 <b>tent poles</b>: ${CH.n}/4`);upd();
+   [[-18,2],[16,-10],[-6,-16],[20,14]].forEach(([x,z])=>pickup(x,z,{col:0xc89a5a,glow:0xffe0a0,onGet(){CH.n++;upd();if(CH.n>=4){obj('Set up your tent at the <b>empty spot</b> (west).');act(-12,8,2.2,'Set up the tent',()=>{prop('tent',{x:-12,z:8,ry:.5,size:2.2,col:[2.4,2.4]});fxConfetti(V3(AX-12,0,8),30);sfx9('confirm',.7);say([['Kai','Home sweet tent!']],()=>next())})}}}))},
+  ()=>{at(5,-21,Math.PI);const k=CH.kai;put(k,7,-21);k.follow=true;put(CH.milo,3,-22);CH.milo.face='P';obj('Canoe race! Head to the <b>dock</b>.');
+   act(6,-23,2.2,'Start the canoe race',()=>{say([['Milo','Last one across is a soggy marshmallow!']],()=>MG.timing({title:'CANOE RACE',text:'Paddle in rhythm! Press in the green.',rounds:6,w:.2,spd:1.5,label:'PADDLE!',pass:.34,after:'You and Kai win by a nose!'},()=>next()))})},
+  ()=>{fadeMsg('That evening…');CH.night=true;sky10({bg:0x0a1028,fog:0x0a1028,near:14,far:50,hemi:.55,hc:0x7080d0,hg:0x201818,sun:.12});CH.amb='fire';CH.ambV=.35;s9loop('birds',false);at(0,5,Math.PI);
+   const k=CH.kai;put(k,2.5,1.5);k.follow=false;k.face={x:0,z:0};put(CH.milo,-2.6,1.6);CH.milo.face={x:0,z:0};put(CH.jor,1.2,-2.7);CH.jor.face={x:0,z:0};put(CH.coach,-2,-2.2);CH.coach.face={x:0,z:0};[CH.milo,CH.jor].forEach(n=>npcPlay(n,'sit',1e9));entPlay(k,'sit',1e9);
+   say([['Coach Dee','Marshmallow time!']]);obj('Toast a <b>marshmallow</b> at the campfire.');
+   act(0,1.4,2.4,'Toast a marshmallow',()=>MG.timing({title:'TOAST IT',text:'Pull it out when it\'s golden brown!',rounds:3,w:.18,spd:1,label:'PULL!',pass:.34,rate:s=>s>.9?'GOLDEN!':s>.5?'TOASTY!':'A LITTLE CRISPY!',after:'Mmm. Gooey.'},()=>next()))},
+  ()=>{CH.night=true;sky10({bg:0x0a1028,fog:0x0a1028,near:14,far:50,hemi:.55,hc:0x7080d0,hg:0x201818,sun:.12});CH.amb='fire';at(0,5,Math.PI);CH.n=0;
+   say([['Milo','Fireflies! Let\'s catch some! (and let them go after)']]);const upd=()=>obj(`Catch <b>fireflies</b> (then let them go): ${CH.n}/6`);upd();
+   CH.fl=[];[[-8,-6],[9,-4],[-12,4],[12,10],[-4,-12],[6,14]].forEach(([x,z],i)=>{const pk=pickup(x,z,{col:0xeaff7a,glow:0xeaff7a,y:1.4,onGet(){CH.n++;upd();if(CH.n>=6)setTimeout(()=>{fxConfetti(P.pos,20);next()},600)}});pk.s=i;CH.fl.push(pk)})},
+  ()=>{CH.night=true;sky10({bg:0x0a1028,fog:0x0a1028,near:14,far:50,hemi:.55,hc:0x7080d0,hg:0x201818,sun:.12});CH.amb='fire';at(0,3.2,Math.PI);setForm(PL,0);
+   const k=CH.kai;put(k,2.5,1.5);setForm(k,0);k.face={x:0,z:0};put(CH.milo,-2.6,1.6);put(CH.jor,1.2,-2.7);put(CH.coach,-30,-30);[CH.milo,CH.jor].forEach(n=>{npcPlay(n,'sit',1e9);n.face='P'});
+   say([['Milo','Okay okay, scary story time. The legend of… the cat-eared kids of Starfall!'],['Jordan','(looks at you and smiles)'],['Kai','(quietly) Whenever you\'re ready.'],['You','Actually… guys? I have to tell you something.']],()=>MG.choose({title:'AT THE CAMPFIRE',text:'How do you tell them?',opts:['"I\'ll just show you."','"Promise you won\'t freak out?"','"The legend is real. It\'s me."']},c=>{
+    const pre=c===1?[['Milo','Promise! Pinky promise!']]:c===2?[['Milo','Wait, WHAT?']]:[];say(pre.concat([{do(){startTF(PL,true)},wait:2.8},['Milo','…'],['Milo','THAT IS THE COOLEST THING I HAVE EVER SEEN!'],['Jordan','Told you it was cool.'],{do(){entTF(k,true)},wait:2.6},['Milo','KAI TOO?! Best. Camp. EVER!'],['You','You… don\'t think it\'s weird?'],['Milo','Dude. You\'re still you. Just fluffier.']]),()=>{hugHearts(lp(),8);next()})}))}
+ ]});
+
+// ---------------- CHAPTER 11 (FINALE): BE YOURSELF ----------------
+CHS.push({id:'c11',n:11,title:'Be Yourself',blurb:'Tell Mom. Then the whole school throws a party.',music:'happy',step:'step_conc',meters:false,finale:true,
+ sky:{bg:0xa8d8ff,fog:0xc8e4ff,near:28,far:80,hemi:1.7,sun:2.2},
+ build(){// school courtyard party at AX (used from step 2); step 1 happens in your real bedroom
+  ground('pavers',36,30,2,{},0,0);bounds(-18,-15,18,15,5,tmat('brick',2.2,{c:0xc8a090}));
+  const stg=bx(8,.5,4,tmat('stage',1.2,{c:0xe0b890}),0,.25,-11,false);sign('BE YOURSELF DAY!',0,3.8,-14.7,0,7,1.3,'#ff5fa8','#ffffff','ears and all ♥');
+  for(let i=0;i<10;i++){const x=-16+i*3.5;const b=new THREE.Mesh(new THREE.ConeGeometry(.35,.6,3),cmat([0xff5fa8,0x33b6ff,0xffd24a,0x7dffb0,0xb98cff][i%5],.6));b.position.set(x,4.2,-14.5);b.rotation.x=Math.PI;A_add(b)}
+  for(const [x,z] of [[-10,4],[10,4]]){bx(3,.8,1.2,cmat(0xffffff,.7),x,.4,z);}prop('cake-birthday',{x:-10,y:.8,z:4,size:.6});prop('cookie',{x:10,y:.8,z:4,size:.3,axis:'xz'});prop('soda-can',{x:10.6,y:.8,z:4,size:.25});
+  for(const [x,z] of [[-14,-8],[14,-8],[-14,10],[14,10]])prop('tree_default',{x,z,size:4.6,col:[1,1]});for(const [x,z] of [[-6,12],[6,12]])prop('lights-colored',{x,z,size:1.2,axis:'xz'});
+  CH.kai=mkKai(3,-6,1);CH.nala=npc({x:-6,z:-2,kind:'nala',tint:tpl.nala?0xffffff:C10.nala,amt:tpl.nala?0:.95,sc:.95,name:'Nala',tagCol:'#dcb0ff'});
+  CH.jor=npc({x:6,z:2,tint:C10.jordan,name:'Jordan',tagCol:'#d8b0ff',extra:jordanExtra});CH.milo=npc({x:-3,z:6,tint:C10.milo,name:'Milo',tagCol:'#ffd08a'});
+  CH.ember=npc({x:8,z:-5,kind:'fur',tint:C10.ember,amt:.9,name:'Ember',tagCol:'#ffb066'});CH.row=ent({name:'Mr. Rowan',x:-9,z:-6,form:1,humTint:0x8a8aa0,sc:1.12,furTint:0xb8b8c8,furAmt:.95,fsc:1.08,color:0xc8c8ff,tagCol:'#e0e0ff'});
+  CH.kids=crowd([[-12,0,.5],[12,0,-.5],[-8,9,2.5],[8,9,-2.5],[0,8,3.1],[-14,-4,1]],{liteCap:3});
+  CH.anim=(dt,t)=>{if(CH.party)for(const n of CH.kids)if(!n.hold||n.hold<=0)npcPlay(n,'dance',2)};
+  CH.momPos=mom.position.clone();CH.momRot=mom.rotation.clone();
+ },
+ steps:[
+  ()=>{// your bedroom, the next morning
+   scene.background.setHex(0x07080d);skyReset();CH.party=false;P.pos.set(1.5,0,2.5);P.yaw=Math.PI*.35;P.pitch=-.1;setForm(PL,0);
+   CH.doorCol=colAdd(0-AX,-6.1,2.4,.5);CH.stepCols.push(CH.doorCol);mom.position.set(2.6,0,-3.6);mom.rotation.set(0,Math.PI*.15,0);mom.visible=true;
+   $('dayHud').textContent='CHAPTER 11 · BE YOURSELF';
+   say([['You','Okay. Today\'s the day. No more hiding it from Mom.']]);obj('Mom is in your room. Go <b>talk to her</b>.');
+   const a={x:2.6-AX,z:-3.6};CH.acts.push({x:a.x,z:a.z,r:2.2,label:'Talk to Mom',on:true,o:{},fn:()=>{MG.choose({title:'TALK TO MOM',text:'Deep breath. How do you start?',opts:['"Mom, I need to tell you something important."','"Promise you won\'t freak out?"','"Can I just… show you?"']},c=>{
+    say([['Mom',c===1?'I promise, sweetheart. What is it?':'Of course, honey. I\'m listening.'],['You','I\'ve been hiding something all year. Please don\'t be scared.'],{do(){startTF(PL,true)},wait:2.9},['Mom','Oh my goodness… are those… real ears?'],['You','They come and go. It\'s been happening since the start of the year. Kai has them too.'],['Mom','Sweetheart. Come here.'],{do(){hugHearts({x:P.pos.x-AX,z:P.pos.z},10);sfx9('confirm',.6)},wait:.6},['Mom','You never have to hide anything from me. You\'re still my kid. Ears, tail and all.'],['You','…Thanks, Mom. I love you.'],['Mom','I love you too. Now go. Don\'t you have a party at school today?']],()=>next(),()=>({x:2.6,z:-3.6}))})}});},
+  ()=>{mom.visible=false;if(CH.momPos)mom.position.copy(CH.momPos);sky10(CH.def.sky);fadeMsg('Be Yourself Day');at(0,12,0);setForm(PL,1);CH.party=true;CH.n=0;const k=CH.kai;put(k,2,10);setForm(k,1);k.follow=true;
+   const fr=[[CH.nala,'Nala',[['Nala','You look amazing. I\'m so proud of you for being you. ♥']]],[CH.jor,'Jordan',[['Jordan','Secret club? More like the COOLEST club. I\'m making a photo album.']]],[CH.milo,'Milo',[['Milo','Can I boop your nose? Just once? …BOOP!']]],[CH.ember,'Ember',[['Ember','Welcome to the fluffy side! Boop Tag later?']]],[CH.row,'Mr. Rowan',[['Mr. Rowan','Fifty years ago I hid. You didn\'t have to. That makes my heart full.']]]];
+   const upd=()=>obj(`Say hi to your friends: ${CH.n}/5`);upd();
+   fr.forEach(([n,nm,lines])=>{const p=entPos(n);n.face='P';act(p.x,p.z,2,'Talk to '+nm,()=>say(lines,()=>{CH.n++;hugHearts(p,6);upd();if(CH.n>=5){obj('Hop up on the <b>stage</b>.');zone(0,-11,1.6,()=>next(),{marker:true,my:2.6})}},()=>({x:AX+p.x,z:p.z})),{my:2.9})})},
+  ()=>{at(0,-10.6,Math.PI);setForm(PL,1);GY=.5;CH.party=true;const k=CH.kai;k.follow=false;put(k,1.4,-9);setForm(k,1);k.face='P';[CH.nala,CH.jor,CH.milo,CH.ember].forEach((n,i)=>{put(n,-4.5+i*3,-5.5);n.face='P'});
+   sfx9('applause',.8);sfx9('cheer',.7);fxConfetti(V3(AX,0,-9),90);
+   say([['You','All year I was scared that if anyone found out, everything would change.'],['You','Turns out the people who love you… love ALL of you.'],['Kai','Ears and all.'],['Everyone','EARS AND ALL!'],{do(){fxConfetti(V3(AX,0,-9),90);sfx9('applause',.8);for(const n of CH.npcs)if(n.rig)npcPlay(n,'wave',2)},wait:1.5}],()=>{GY=0;next()})}
+ ]});
+
+$('chBtn').onclick=()=>showPanel('pCh');$('chPause').onclick=()=>showPanel('pCh');window.HI10_ROLL="<h1>HIDING IT</h1><p>v1.0 beta \u00b7 early access</p><p class=\"az\">Made by GlamrockFreddyVRC</p><h2>GAME DESIGN \u00b7 STORY \u00b7 VOICE</h2><p>GlamrockFreddyVRC</p><p>ShadowBunny Studios</p><h2>CHAPTERS</h2><p>1. School Week</p><p>2. Weekend at the Park</p><p>3. Field Trip: The Aquarium</p><p>4. The Sleepover</p><p>5. The Talent Show</p><p>6. Snow Day Festival</p><p>7. Say Cheese!</p><p>8. Kai&#39;s Story</p><p>9. Where It Comes From</p><p>10. Summer Camp</p><p>11. Be Yourself</p><h2>CHARACTERS</h2><p>DemonBunny (you)</p><p>Kai</p><p>Nala</p><p>Ember</p><p>Milo</p><p>Jordan</p><p>Mr. Rowan</p><p>Grandma</p><p>Mom</p><p>Ms. Reed</p><p>Coach Dee</p><p>Mr. Pepper</p><p>The big kid (who said sorry)</p><h2>ASSETS</h2><p>Laminate Floor 02<br><small>Dario Barresi, Charlotte Baglioni \u00b7 CC0 1.0</small></p><p>Plastered Wall 04<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Interior Tiles<br><small>Charlotte Baglioni \u00b7 CC0 1.0</small></p><p>Painted Brick<br><small>Amal Kumar \u00b7 CC0 1.0</small></p><p>Blue Metal Plate<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Kitchen Wood<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Denim Fabric<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Quatrefoil Jacquard Fabric<br><small>colormass, Rico Cilliers \u00b7 CC0 1.0</small></p><p>Plank Flooring 02<br><small>Dario Barresi, Dimitrios Savva \u00b7 CC0 1.0</small></p><p>Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Low Poly Camping Assets (backpack)<br><small>Saraskau \u00b7 CC0 1.0</small></p><p>Universal Animation Library (idle, walk, jog, talk, dance, sit)<br><small>Quaternius \u00b7 CC0 1.0</small></p><p>Grab3D Auto-Rig Studio clips (wave, jump) + rigs<br><small>Grab3D \u00b7 CC0 (animations)</small></p><p>Impact Sounds (footsteps, bell strikes, bonk)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Interface Sounds (clicks, confirm, boop, plucks, bong)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>RPG Audio (doors, latch)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Sci-fi Sounds (force field)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Music Jingles (hit jingle)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Air whoosh<br><small>pyranostudios \u00b7 CC0 1.0</small></p><p>Crowd Shouting/Speaking Ambience<br><small>starninjas \u00b7 CC0 1.0</small></p><p>Particle Pack (star, sparkle, smoke, twirl, glow, dot)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>three.js r160<br><small>three.js authors \u00b7 MIT</small></p><p>Trystero 0.27<br><small>Dan Motzenbecker \u00b7 MIT</small></p><p>Credits + dance music<br><small>synthesized in code \u00b7 original</small></p><p>Touch controls (joystick, buttons, icons)<br><small>ShadowBunny Studios (drawn in code) \u00b7 original</small></p><p>Leafy Grass<br><small>Charlotte Baglioni \u00b7 CC0 1.0</small></p><p>Forest Ground 04<br><small>Rob Tuytel, Rico Cilliers \u00b7 CC0 1.0</small></p><p>Snow 02<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Cobblestone Floor 01<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Blue Floor Tiles 01<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Marble Tiles<br><small>Charlotte Baglioni \u00b7 CC0 1.0</small></p><p>Wood Floor<br><small>Dimitrios Savva \u00b7 CC0 1.0</small></p><p>Velour Velvet<br><small>colormass, Rico Cilliers \u00b7 CC0 1.0</small></p><p>Brick Wall 001<br><small>Rob Tuytel, Dimitrios Savva \u00b7 CC0 1.0</small></p><p>Coast Sand 01<br><small>Rob Tuytel \u00b7 CC0 1.0</small></p><p>Concrete Pavers<br><small>Amal Kumar \u00b7 CC0 1.0</small></p><p>Patterned Plaster Wall<br><small>Amal Kumar \u00b7 CC0 1.0</small></p><p>Nature Kit (trees, bushes, flowers, rocks, tents, campfire, canoe, fence, lily pads, logs)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Holiday Kit (snowman, snowy trees, presents, lanterns, lights, sled, reindeer)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Food Kit (ice cream, cocoa, cookies, cake, veggies)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Survival Kit (tent, bedroll, chest, signpost, box)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Furniture Kit (sofa, TV, kitchen, bookcases, tables, lamps, teddy)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Fish Pack (fish + seaweed sprites)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Impact Sounds (grass, snow, concrete, carpet footsteps)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>RPG Audio (book flip, cloth) + Interface Sounds (confirm, pluck, question) + Music Jingles (pizzicato, steel)<br><small>Kenney \u00b7 CC0 1.0</small></p><p>Camera (shutter)<br><small>themightyglider \u00b7 CC0 1.0</small></p><p>Fire Crackling<br><small>AntumDeluge \u00b7 CC0 1.0</small></p><p>Applause in a large hall or church<br><small>eXpl0it3r \u00b7 CC0 1.0</small></p><p>Ambient Bird Sounds<br><small>isaiah658 \u00b7 CC0 1.0</small></p><p>Well Done (cheering)<br><small>qubodup \u00b7 CC0 1.0</small></p><p>Happy Loop<br><small>wipics \u00b7 CC0 1.0</small></p><p>Calm Loop (Relaxing)<br><small>wipics \u00b7 CC0 1.0</small></p><p>Winter Wind<br><small>wipics \u00b7 CC0 1.0</small></p><p>Hot Springs Town<br><small>Kistol \u00b7 CC0 1.0</small></p><p>Banana Track<br><small>skrjablin \u00b7 CC0 1.0</small></p><p>Calm Track<br><small>pmiller \u00b7 CC0 1.0</small></p><h2>BUILT WITH</h2><p>three.js \u00b7 Trystero</p><h2>&nbsp;</h2><p class=\"az\" style=\"font-size:clamp(26px,3.6vw,44px)\">Thanks for playing! \u2665</p><p>Be yourself. Ears and all.</p>";
 
 window.HI9X={get st(){return HIX.st}};
 applySet();syncSetUI();navFocusFirst();MOB.init();tick();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});

@@ -1,4 +1,4 @@
-HIDING IT v0.9.1 beta · early access
+HIDING IT v1.0 beta · early access
 By GlamrockFreddyVRC / ShadowBunny Studios
 
 Every third-party asset, with title, author, source and license:
@@ -152,6 +152,179 @@ Every third-party asset, with title, author, source and license:
     License: original
     Used for: mobile mode v0.9.1
 
+== TEXTURES ==
+- Leafy Grass
+    Author: Charlotte Baglioni
+    Source: https://polyhaven.com/a/leafy_grass
+    License: CC0 1.0
+    Used for: v1.0: park, garden, camp grass
+- Forest Ground 04
+    Author: Rob Tuytel, Rico Cilliers
+    Source: https://polyhaven.com/a/forest_ground_04
+    License: CC0 1.0
+    Used for: v1.0: paths, veggie garden
+- Snow 02
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/snow_02
+    License: CC0 1.0
+    Used for: v1.0: snow day festival
+- Cobblestone Floor 01
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/cobblestone_floor_01
+    License: CC0 1.0
+    Used for: v1.0: festival plaza
+- Blue Floor Tiles 01
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/blue_floor_tiles_01
+    License: CC0 1.0
+    Used for: v1.0: aquarium floor
+- Marble Tiles
+    Author: Charlotte Baglioni
+    Source: https://polyhaven.com/a/marble_tiles
+    License: CC0 1.0
+    Used for: v1.0: libraries
+- Wood Floor
+    Author: Dimitrios Savva
+    Source: https://polyhaven.com/a/wood_floor
+    License: CC0 1.0
+    Used for: v1.0: talent show stage
+- Velour Velvet
+    Author: colormass, Rico Cilliers
+    Source: https://polyhaven.com/a/velour_velvet
+    License: CC0 1.0
+    Used for: v1.0: stage curtains, changing booth
+- Brick Wall 001
+    Author: Rob Tuytel, Dimitrios Savva
+    Source: https://polyhaven.com/a/brick_wall_001
+    License: CC0 1.0
+    Used for: v1.0: courtyard + auditorium walls
+- Coast Sand 01
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/coast_sand_01
+    License: CC0 1.0
+    Used for: v1.0: camp beach
+- Concrete Pavers
+    Author: Amal Kumar
+    Source: https://polyhaven.com/a/concrete_pavers
+    License: CC0 1.0
+    Used for: v1.0: school courtyard
+- Patterned Plaster Wall
+    Author: Amal Kumar
+    Source: https://polyhaven.com/a/patterned_plaster_wall
+    License: CC0 1.0
+    Used for: v1.0: aquarium + library walls
+
+== 3D MODELS ==
+- Nature Kit (trees, bushes, flowers, rocks, tents, campfire, canoe, fence, lily pads, logs)
+    Author: Kenney
+    Source: https://kenney.nl/assets/nature-kit
+    License: CC0 1.0
+    Used for: v1.0: park, garden, summer camp
+- Holiday Kit (snowman, snowy trees, presents, lanterns, lights, sled, reindeer)
+    Author: Kenney
+    Source: https://kenney.nl/assets/holiday-kit
+    License: CC0 1.0
+    Used for: v1.0: snow day festival
+- Food Kit (ice cream, cocoa, cookies, cake, veggies)
+    Author: Kenney
+    Source: https://kenney.nl/assets/food-kit
+    License: CC0 1.0
+    Used for: v1.0: snacks, Grandma's garden
+- Survival Kit (tent, bedroll, chest, signpost, box)
+    Author: Kenney
+    Source: https://kenney.nl/assets/survival-kit
+    License: CC0 1.0
+    Used for: v1.0: sleepover sleeping bags, camp, archive chest
+- Furniture Kit (sofa, TV, kitchen, bookcases, tables, lamps, teddy)
+    Author: Kenney
+    Source: https://kenney.nl/assets/furniture-kit
+    License: CC0 1.0
+    Used for: v1.0: Kai's house, libraries
+
+== TEXTURES ==
+- Fish Pack (fish + seaweed sprites)
+    Author: Kenney
+    Source: https://kenney.nl/assets/fish-pack
+    License: CC0 1.0
+    Used for: v1.0: aquarium tanks
+
+== SOUND EFFECTS ==
+- Impact Sounds (grass, snow, concrete, carpet footsteps)
+    Author: Kenney
+    Source: https://kenney.nl/assets/impact-sounds
+    License: CC0 1.0
+    Used for: v1.0 footsteps
+- RPG Audio (book flip, cloth) + Interface Sounds (confirm, pluck, question) + Music Jingles (pizzicato, steel)
+    Author: Kenney
+    Source: https://kenney.nl/assets
+    License: CC0 1.0
+    Used for: v1.0 pages, hiding, mini-games, chapter complete
+- Camera (shutter)
+    Author: themightyglider
+    Source: https://opengameart.org/content/camera
+    License: CC0 1.0
+    Used for: Jordan's camera
+- Fire Crackling
+    Author: AntumDeluge
+    Source: https://opengameart.org/content/fire-crackling
+    License: CC0 1.0
+    Used for: campfire
+- Applause in a large hall or church
+    Author: eXpl0it3r
+    Source: https://opengameart.org/content/applause-in-a-large-hall-or-church
+    License: CC0 1.0
+    Used for: talent show, finale
+- Ambient Bird Sounds
+    Author: isaiah658
+    Source: https://opengameart.org/content/ambient-bird-sounds
+    License: CC0 1.0
+    Used for: park, garden, camp
+- Well Done (cheering)
+    Author: qubodup
+    Source: https://opengameart.org/content/well-done
+    License: CC0 1.0
+    Used for: cheers
+
+== MUSIC ==
+- Happy Loop
+    Author: wipics
+    Source: https://opengameart.org/content/happy-loop
+    License: CC0 1.0
+    Used for: park, finale
+- Calm Loop (Relaxing)
+    Author: wipics
+    Source: https://opengameart.org/content/calm-loop
+    License: CC0 1.0
+    Used for: aquarium, sleepover, Kai's story
+- Winter Wind
+    Author: wipics
+    Source: https://opengameart.org/content/winter-wind
+    License: CC0 1.0
+    Used for: snow day festival
+- Hot Springs Town
+    Author: Kistol
+    Source: https://opengameart.org/content/hot-springs-town
+    License: CC0 1.0
+    Used for: Say Cheese!, summer camp
+- Banana Track
+    Author: skrjablin
+    Source: https://opengameart.org/content/banana-track
+    License: CC0 1.0
+    Used for: talent show
+- Calm Track
+    Author: pmiller
+    Source: https://opengameart.org/content/calm-track
+    License: CC0 1.0
+    Used for: the library mystery
+
+== CHARACTERS & WORLD ==
+- Chapter places (park, aquarium, house, auditorium, festival, courtyard, garden, library, camp)
+    Author: ShadowBunny Studios (built in code from the kits above)
+    Source: -
+    License: original
+    Used for: v1.0 chapters
+
 CC0 assets need no attribution, but we credit them anyway. Thank you, asset makers!
 No copyrighted music. No licensed franchise assets.
 Touch controls (v0.9.1): every button and icon is drawn in code (CSS, Unicode text, a hand-written SVG). No third-party art.
+v1.0 chapter places are built in code from the CC0 kits listed above.
