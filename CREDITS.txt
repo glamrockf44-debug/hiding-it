@@ -1,0 +1,149 @@
+HIDING IT v0.9 beta · early access
+By GlamrockFreddyVRC / ShadowBunny Studios
+
+Every third-party asset, with title, author, source and license:
+
+
+== TEXTURES ==
+- Laminate Floor 02
+    Author: Dario Barresi, Charlotte Baglioni
+    Source: https://polyhaven.com/a/laminate_floor_02
+    License: CC0 1.0
+    Used for: bedroom floor
+- Plastered Wall 04
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/plastered_wall_04
+    License: CC0 1.0
+    Used for: bedroom walls, ceilings
+- Interior Tiles
+    Author: Charlotte Baglioni
+    Source: https://polyhaven.com/a/interior_tiles
+    License: CC0 1.0
+    Used for: hallway floor
+- Painted Brick
+    Author: Amal Kumar
+    Source: https://polyhaven.com/a/painted_brick
+    License: CC0 1.0
+    Used for: hallway walls
+- Blue Metal Plate
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/blue_metal_plate
+    License: CC0 1.0
+    Used for: lockers
+- Kitchen Wood
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/kitchen_wood
+    License: CC0 1.0
+    Used for: desk, bed frame, shelf, doors
+- Denim Fabric
+    Author: Rob Tuytel
+    Source: https://polyhaven.com/a/denim_fabric
+    License: CC0 1.0
+    Used for: bed blanket
+- Quatrefoil Jacquard Fabric
+    Author: colormass, Rico Cilliers
+    Source: https://polyhaven.com/a/quatrefoil_jacquard_fabric
+    License: CC0 1.0
+    Used for: rug
+- Plank Flooring 02
+    Author: Dario Barresi, Dimitrios Savva
+    Source: https://polyhaven.com/a/plank_flooring_02
+    License: CC0 1.0
+    Used for: gym bleachers
+
+== 3D MODELS ==
+- Furniture Kit (desk chair, lamps, plants, books, pillow, trash can, bench, box)
+    Author: Kenney
+    Source: https://kenney.nl/assets/furniture-kit
+    License: CC0 1.0
+    Used for: bedroom and hallway props
+- Low Poly Camping Assets (backpack)
+    Author: Saraskau
+    Source: https://opengameart.org/content/low-poly-camping-assets
+    License: CC0 1.0
+    Used for: backpacks
+
+== ANIMATIONS ==
+- Universal Animation Library (idle, walk, jog, talk, dance, sit)
+    Author: Quaternius
+    Source: https://quaternius.com/packs/universalanimationlibrary.html
+    License: CC0 1.0
+    Used for: retargeted to every character
+- Grab3D Auto-Rig Studio clips (wave, jump) + rigs
+    Author: Grab3D
+    Source: https://grab3d.com/tools/auto-rig/
+    License: CC0 (animations)
+    Used for: wave, jump
+
+== SOUND EFFECTS ==
+- Impact Sounds (footsteps, bell strikes, bonk)
+    Author: Kenney
+    Source: https://kenney.nl/assets/impact-sounds
+    License: CC0 1.0
+    Used for: footsteps, school bell, locker
+- Interface Sounds (clicks, confirm, boop, plucks, bong)
+    Author: Kenney
+    Source: https://kenney.nl/assets/interface-sounds
+    License: CC0 1.0
+    Used for: menus, boop
+- RPG Audio (doors, latch)
+    Author: Kenney
+    Source: https://kenney.nl/assets/rpg-audio
+    License: CC0 1.0
+    Used for: doors, locker latch
+- Sci-fi Sounds (force field)
+    Author: Kenney
+    Source: https://kenney.nl/assets/sci-fi-sounds
+    License: CC0 1.0
+    Used for: transformation
+- Music Jingles (hit jingle)
+    Author: Kenney
+    Source: https://kenney.nl/assets/music-jingles
+    License: CC0 1.0
+    Used for: school announcement
+- Air whoosh
+    Author: pyranostudios
+    Source: https://opengameart.org/content/air-whoosh
+    License: CC0 1.0
+    Used for: transformation whoosh
+- Crowd Shouting/Speaking Ambience
+    Author: starninjas
+    Source: https://opengameart.org/content/crowd-shoutingspeaking-ambience
+    License: CC0 1.0
+    Used for: hallway crowd murmur (filtered)
+
+== VISUAL EFFECTS ==
+- Particle Pack (star, sparkle, smoke, twirl, glow, dot)
+    Author: Kenney
+    Source: https://kenney.nl/assets/particle-pack
+    License: CC0 1.0
+    Used for: transformation, boops, confetti, glow
+
+== CODE ==
+- three.js r160
+    Author: three.js authors
+    Source: https://threejs.org
+    License: MIT
+    Used for: 3D engine
+- Trystero 0.27
+    Author: Dan Motzenbecker
+    Source: https://github.com/dmotz/trystero
+    License: MIT
+    Used for: online multiplayer (WebRTC)
+
+== CHARACTERS & WORLD ==
+- DemonBunny, Boy, Nala, Kai, Ember models; school dance gym map
+    Author: GlamrockFreddyVRC (supplied)
+    Source: -
+    License: owned/supplied by creator
+    Used for: characters, gym
+
+== MUSIC ==
+- Credits + dance music
+    Author: synthesized in code
+    Source: -
+    License: original
+    Used for: no licensed songs
+
+CC0 assets need no attribution, but we credit them anyway. Thank you, asset makers!
+No copyrighted music. No licensed franchise assets.

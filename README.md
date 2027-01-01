@@ -1,8 +1,12 @@
-# Hiding It (v0.8.1 alpha)
+# Hiding It (v0.9 beta)
 
-Play: https://glamrockf44-debug.github.io/hiding-it/
+By GlamrockFreddyVRC / ShadowBunny Studios.
 
-- `index.html` — web build (loads the models and sounds next to it). Xbox Edge gets low-memory "lite" mode automatically; add `?lite=1` to force it anywhere, `?lite=0` to turn it off.
-- `offline.html` — single-file build with everything inside (for downloading / playing offline).
+You're a regular kid... except sometimes you turn into DemonBunny. Get through a whole school week without anyone noticing the cat ears.
 
-By GlamrockFreddyVRC, ShadowBunny Studios.
+**Play in your browser (PC, Xbox Edge):** https://glamrockf44-debug.github.io/hiding-it/
+Xbox gets an automatic lite mode (or add `?lite=1`).
+
+Online Hangout and Co-op use the same rooms as the Windows app, so browser, Xbox and Windows players can join each other with a room code.
+
+Assets are CC0 from Poly Haven, Kenney, Quaternius and OpenGameArt; code uses three.js and Trystero (MIT). Full list in CREDITS.txt and the in-game Credits. No copyrighted music.
