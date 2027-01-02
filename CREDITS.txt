@@ -1,4 +1,4 @@
-HIDING IT v1.0 beta · early access
+HIDING IT v1.1 beta · early access
 By GlamrockFreddyVRC / ShadowBunny Studios
 
 Every third-party asset, with title, author, source and license:
@@ -317,7 +317,19 @@ Every third-party asset, with title, author, source and license:
     License: CC0 1.0
     Used for: the library mystery
 
+== SOUND EFFECTS ==
+- Impact Sounds + RPG Audio (locker bonk, locker latch, book drop)
+    Author: Kenney
+    Source: https://kenney.nl/assets
+    License: CC0 1.0
+    Used for: v1.1 Chapter 12 lockers + books
+
 == CHARACTERS & WORLD ==
+- Chapter 12 school hallway, courtyard and street; Brock and Principal Hart (Boy model, recoloured)
+    Author: ShadowBunny Studios (built in code from the CC0 kits above)
+    Source: -
+    License: original
+    Used for: v1.1 Chapter 12
 - Chapter places (park, aquarium, house, auditorium, festival, courtyard, garden, library, camp)
     Author: ShadowBunny Studios (built in code from the kits above)
     Source: -
@@ -328,3 +340,5 @@ CC0 assets need no attribution, but we credit them anyway. Thank you, asset make
 No copyrighted music. No licensed franchise assets.
 Touch controls (v0.9.1): every button and icon is drawn in code (CSS, Unicode text, a hand-written SVG). No third-party art.
 v1.0 chapter places are built in code from the CC0 kits listed above.
+v1.1 Chapter 12 (school hallway, courtyard, street) is built in code from the same CC0 kits; no new third-party assets were added.
+v1.1 performance: BoyNPC/FurNPC/BoyMid/DemonMid.glb are lighter copies of the creator-supplied Boy, FurryLow and DemonBunny models (simplified with gltf-transform + meshoptimizer, MIT).
